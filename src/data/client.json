@@ -1,8 +1,14 @@
 {
- "version": "Alpha 0.3.209a",
- "build": 1050,
+ "version": "Alpha 0.3.209b",
+ "build": 1051,
  "synced": "2026-11-28",
  "notes": [
+  {
+   "build": 1051,
+   "date": "2026-11-28",
+   "version": "0.3.209b",
+   "body": "- **Faces with your new art**: Brutal Warlord, Levitas, Reluctant Brute, Quatl Intimidation, Shyrad's Visions and the Bolt Double Team token were still drawn from their old pictures. Advanced Recruiters and Neo-Sol Crusader had art but no face of their own. All eight are redrawn; no card's face is older than its art now."
+  },
   {
    "build": 1050,
    "date": "2026-11-28",
@@ -44,12 +50,6 @@
    "date": "2026-11-26",
    "version": "0.3.207",
    "body": "**The Base Set swaps four cards.** Four new cards join it, each with your art, and four leave it. The cards that leave stay in the game.\n\n- **In:** **Spear Master** (Light, Uncommon: [3][2 Light] gives Soldiers you control +1A until the end of turn, as often as you pay). **Terrorizer** (Darkness, Uncommon: Flying; whenever it deals damage, the opponent discards a card at random, or their Guardian loses 1 life). **Spike Gloves** (Earth, Rare Equipment: +1D, then +XA where X is the Defense; a melee hit may deal 1 to each enemy Summon). **Chilly Presence** (Ice, Uncommon Enchantment: whenever the enchanted Summon deals combat damage, you may freeze a deactivated Summon).\n- **Out of the Base Set:** Veteran of the Line, Nightmare Eater, Armorcrusher, Inscription of Binding.\n- **Watched Over** changed: the Base Set has no Onslaught now. The enchanted Summon has \"Resonance - Whenever this Summon deals damage, your Guardian gains 1 life.\"\n- **Kailo, Nix Chieftain** has the Gabl you wrote: \"Once per turn, whenever a Nix you control perishes, look at the top card of your deck. You may put it on the bottom.\" (1043 had wired an older Guardian Phase look.)\n- **Counting cards show their count in your hand.** For example, Hallowed Jötunn reads \"(Now: 3)\" with three Summons in your graveyard. This works for any card whose text says \"for each ...\" something the game can count before it resolves.\n- **Deck Builder:** sorting by cost puts the Guardians first. A rarity filter leaves Treasures (and Guardians) out.\n- **Ashka, Pyre-Tongue** (the computer's) uses her Abl only as it is about to cast a Spell that deals damage.\n- **Wanderlust**'s draw when a Summon returns to your hand now goes on the Stack.\n- **Sol Devotion Angel** shows the symbol of the element it chose on its board piece. The choice box has each element's symbol and is no longer cut off."
-  },
-  {
-   "build": 1043,
-   "date": "2026-11-26",
-   "version": "0.3.206",
-   "body": "**20 new Guardians: two for every element and two Neutral, the Base Set's.** Every one with its Gabl and Abl, and your art (Gemel and Ottavio wait for card art).\n\n- **Light:** Wystan, Banner-Captain (a Squire to raise; the second attacker draws) and Maelis, the Mending Hand (enchanted Summons +1 max Life; regenerate 2).\n- **Darkness:** Varkath, the Oathbroken (Undead weaken their neighbours; an Undead back on top) and Sesska, the Hollow Whisper (life against an empty hand; a card after a discard).\n- **Fire:** Gruthak, Kindler of Ruin (cheaper Hexes after 5 damage) and Ilyra, Hearth of Wyrms (starts with a Wyrm Egg that hatches into a Red Dragon).\n- **Water:** Kailo, Nix Chieftain (a look at the top each turn; dig for a Nix) and Oriel, the Wellspring Sage (life on the second Spell; Magic Combat R2).\n- **Earth:** Gerrik, the Pitwright (Step Traps catch fliers; Skyscraper) and Durna, the Unbent Wall (+1D against Range 2 attacks; Attack and Defense swap).\n- **Wind:** Corvane, Raven-Speaker (Ravens make Incantations cheaper) and Ishaan, the Hoarded Word (a free attack with seven cards; a card for a tapped Summon).\n- **Lightning:** Cuetla, the Stilling Storm (deactivated intruders can't counter) and Vexa, Overcharged (big magic hits draw; +2M, then it burns out).\n- **Ice:** Eirwen, Keeper of Lost Pages (milled cards come back under the deck) and Kaldrun, Winter's Jailer (the first hit on a Frozen Summon deals 1 more; longer Freezes).\n- **Nature:** Bramwyn, the Patient Grove (stored Nature grows your Summons, then shields your Guardian) and Lethariel, Elihem Warden (Elves find Elves; Pierce and Bi Combat).\n- **Neutral:** Gemel, the Twofold (twins get +1 max Life) and Ottavio, the Snaremaster (sprung Traps draw).\n- New tokens: the **Squire** and the **Wyrm Egg**."
   }
  ]
 }
