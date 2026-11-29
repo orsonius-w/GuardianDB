@@ -1923,7 +1923,7 @@
   ],
   "costTotal": 3,
   "rarity": "Rare",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 0,
   "mana": null,
@@ -2271,7 +2271,7 @@
   ],
   "costTotal": 2,
   "rarity": "",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 1,
   "life": 0,
   "mana": null,
@@ -3931,7 +3931,7 @@
   "cost": [],
   "costTotal": 0,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 15,
   "mana": null,
@@ -5081,7 +5081,7 @@
   "cost": [],
   "costTotal": 0,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 15,
   "mana": null,
@@ -5952,7 +5952,7 @@
   ],
   "costTotal": 2,
   "rarity": "Uncommon",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 0,
   "mana": null,
@@ -5971,7 +5971,7 @@
   "duration": null,
   "image": "/cards/light/banner-of-the-meek.webp",
   "imageWidth": 500,
-  "imageHeight": 707
+  "imageHeight": 709
  },
  {
   "id": "banner_of_victory",
@@ -7431,6 +7431,53 @@
   "imageHeight": 709
  },
  {
+  "id": "black_cat",
+  "slug": "black-cat",
+  "name": "Black Cat",
+  "type": "Summon",
+  "typeLine": "Summon - Cat",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Darkness",
+  "elements": [
+   "Darkness"
+  ],
+  "subtypes": [
+   "Cat"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "darkness"
+   }
+  ],
+  "costTotal": 1,
+  "rarity": "Common",
+  "set": "Base Starter Decks",
+  "limit": 4,
+  "life": 1,
+  "mana": 0,
+  "attack": 1,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 2,
+  "combat": "Close Combat",
+  "keywords": [
+   "Demise"
+  ],
+  "text": "Demise - Target opponent discards a card from their hand at random.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/darkness/black-cat.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "blackfin_corsair",
   "slug": "blackfin-corsair",
   "name": "Blackfin Corsair",
@@ -8132,10 +8179,9 @@
   "movement": 3,
   "combat": "Close Combat",
   "keywords": [
-   "Infiltrate",
-   "Block"
+   "Infiltrate"
   ],
-  "text": "Infiltrate - This Summon gains +1A and +1 max Life.\nBlock - While this Summon has an unspent full action, and becomes the target of a non-magical attack, negate that attack, then deplete and deactivate this Summon.",
+  "text": "Infiltrate - This Summon gets +1A, +1 max Life and Block.\n(Block - While this Summon is active, if it becomes the target of a non-magical attack, negate that attack, then deactivate this Summon.)",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -17459,7 +17505,7 @@
   ],
   "costTotal": 4,
   "rarity": "Rare",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 0,
   "mana": null,
@@ -17478,7 +17524,7 @@
   "duration": null,
   "image": "/cards/ice/cold-wave.webp",
   "imageWidth": 500,
-  "imageHeight": 707
+  "imageHeight": 709
  },
  {
   "id": "coldlande_mage",
@@ -17574,6 +17620,55 @@
   "level": null,
   "duration": null,
   "image": "/cards/earth/collapsing-pillars.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "collective_effort",
+  "slug": "collective-effort",
+  "name": "Collective Effort",
+  "type": "Spell",
+  "typeLine": "Spell - Quick, Quick",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Nature",
+  "elements": [
+   "Nature"
+  ],
+  "subtypes": [
+   "Quick"
+  ],
+  "cost": [
+   {
+    "n": "3",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "nature"
+   }
+  ],
+  "costTotal": 4,
+  "rarity": "Common",
+  "set": "Base Starter Decks",
+  "limit": 4,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Target Summon gets +XA/+XD until the end of turn, where X is the number of Nature Workers you control.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/nature/collective-effort.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -19776,6 +19871,55 @@
   "imageHeight": 709
  },
  {
+  "id": "cowan_feisty_combatant",
+  "slug": "cowan-feisty-combatant",
+  "name": "Cowan, Feisty Combatant",
+  "type": "Summon",
+  "typeLine": "Summon - Human, Soldier",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Light",
+  "elements": [
+   "Light"
+  ],
+  "subtypes": [
+   "Human",
+   "Soldier"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "light"
+   }
+  ],
+  "costTotal": 1,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 3,
+  "mana": 0,
+  "attack": 1,
+  "defense": 1,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 2,
+  "combat": "Close Combat",
+  "keywords": [
+   "Swiftstrike",
+   "Manifest"
+  ],
+  "text": "Swiftstrike\nManifest - Look at the top four cards of your deck. You may reveal a card with cost 1 from among them and put it into your hand. Put the rest on the bottom of your deck in any order.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/light/cowan-feisty-combatant.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "cowardly_fiend",
   "slug": "cowardly-fiend",
   "name": "Cowardly Fiend",
@@ -19978,6 +20122,58 @@
   "imageHeight": 709
  },
  {
+  "id": "cragtooth_battlefiend",
+  "slug": "cragtooth-battlefiend",
+  "name": "Cragtooth Battlefiend",
+  "type": "Summon",
+  "typeLine": "Summon - Goblin, Berserker",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Earth",
+  "elements": [
+   "Earth"
+  ],
+  "subtypes": [
+   "Goblin",
+   "Berserker"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "neutral"
+   },
+   {
+    "n": "3",
+    "el": "earth"
+   }
+  ],
+  "costTotal": 4,
+  "rarity": "Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 0,
+  "mana": 0,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 2,
+  "combat": "Close Combat",
+  "keywords": [
+   "Resonance"
+  ],
+  "text": "This Summon's Attack and max Life are each equal to the number of Goblins you control.\nResonance - Whenever this Summon deals combat damage to a Summon, it deals that much damage to each other enemy Summon adjacent to that Summon.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/earth/cragtooth-battlefiend.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "cragtooth_fanatic",
   "slug": "cragtooth-fanatic",
   "name": "Cragtooth Fanatic",
@@ -20104,7 +20300,7 @@
   ],
   "costTotal": 5,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 5,
   "life": 0,
   "mana": null,
@@ -20204,7 +20400,7 @@
   ],
   "costTotal": 3,
   "rarity": "Uncommon",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 3,
   "mana": 0,
@@ -20400,7 +20596,7 @@
   ],
   "costTotal": 1,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 2,
   "mana": 0,
@@ -22335,6 +22531,55 @@
   "imageHeight": 709
  },
  {
+  "id": "curse_of_pent_up_charge",
+  "slug": "curse-of-pent-up-charge",
+  "name": "Curse of Pent-Up Charge",
+  "type": "Spell",
+  "typeLine": "Treasure Spell - Curse, Curse",
+  "treasure": true,
+  "token": false,
+  "status": "pool",
+  "group": "Lightning",
+  "elements": [
+   "Lightning"
+  ],
+  "subtypes": [
+   "Curse"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "lightning"
+   }
+  ],
+  "costTotal": 2,
+  "rarity": "",
+  "set": "Base Starter Decks",
+  "limit": 1,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Duration - 3\nThe cursed player's storage holds exactly 5 Energy, whatever their Treasure Chest and Storage Items.\nAt the beginning of the cursed player's End Phase, deactivate each Worker they control. Then Curse of Pent-Up Charge deals 1 damage to their Guardian for each Energy in their storage.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": 3,
+  "image": "/cards/lightning/curse-of-pent-up-charge.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "curse_of_restraint",
   "slug": "curse-of-restraint",
   "name": "Curse of Restraint",
@@ -22626,12 +22871,12 @@
   "keywords": [
    "Resonance"
   ],
-  "text": "Duration - 3\nResonance - Whenever a Summon enters under the cursed player's control, Curse of the Tinderbox deals 1 damage to each other Summon that player controls.\nAt the beginning of the cursed player's End Phase, if no Summon entered under their control this turn, increase Curse of the Tinderbox's Duration by 1.",
+  "text": "Duration - 4\nResonance - Whenever a Summon enters under the cursed player's control, Curse of the Tinderbox deals 1 damage to each other Summon that player controls.\nAt the beginning of the cursed player's End Phase, if no Summon entered under their control this turn, increase Curse of the Tinderbox's Duration by 1.",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
   "level": null,
-  "duration": 3,
+  "duration": 4,
   "image": "/cards/fire/curse-of-the-tinderbox.webp",
   "imageWidth": 500,
   "imageHeight": 709
@@ -23900,6 +24145,57 @@
   "imageHeight": 709
  },
  {
+  "id": "death_mask_emperor",
+  "slug": "death-mask-emperor",
+  "name": "Death-Mask Emperor",
+  "type": "Summon",
+  "typeLine": "Summon - Scorpion",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Darkness",
+  "elements": [
+   "Darkness"
+  ],
+  "subtypes": [
+   "Scorpion"
+  ],
+  "cost": [
+   {
+    "n": "5",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "darkness"
+   }
+  ],
+  "costTotal": 6,
+  "rarity": "Common",
+  "set": "Base Starter Decks",
+  "limit": 3,
+  "life": 4,
+  "mana": 0,
+  "attack": 3,
+  "defense": 2,
+  "magic": 0,
+  "resistance": 2,
+  "movement": 2,
+  "combat": "Bi Combat R2",
+  "keywords": [
+   "Perpetual"
+  ],
+  "text": "Perpetual - Other Summons adjacent to this Summon get -1A/-1D/-1M/-1R.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/darkness/death-mask-emperor.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "deathless_pact",
   "slug": "deathless-pact",
   "name": "Deathless Pact",
@@ -24268,7 +24564,7 @@
   "movement": 0,
   "combat": "",
   "keywords": [],
-  "text": "Worker, [A]: Generate [Nature].",
+  "text": "[A]: Generate [Nature].",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -24611,6 +24907,58 @@
   "level": null,
   "duration": null,
   "image": "/cards/earth/demi-bova-token.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "demias_prince_of_the_south_sea",
+  "slug": "demias-prince-of-the-south-sea",
+  "name": "Demias, Prince of the South Sea",
+  "type": "Summon",
+  "typeLine": "Summon - Nix, Mystic",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Water",
+  "elements": [
+   "Water"
+  ],
+  "subtypes": [
+   "Nix",
+   "Mystic"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "neutral"
+   },
+   {
+    "n": "2",
+    "el": "water"
+   }
+  ],
+  "costTotal": 3,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 3,
+  "mana": 4,
+  "attack": 2,
+  "defense": 0,
+  "magic": 2,
+  "resistance": 2,
+  "movement": 2,
+  "combat": "Dual Combat R1",
+  "keywords": [
+   "Resonance"
+  ],
+  "text": "Resonance - Whenever an enemy Summon enters your side of the board in an Aquatic Terrain, you may gain control of it. If you do, Demias loses this ability.\n[Summon Spell] Prince's Charm [2 Mana] - Reactivate and replenish target other Nix you control.",
+  "summonSpells": "Prince's Charm [2 Mana]: Reactivate and replenish target other Nix you control.",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/water/demias-prince-of-the-south-sea.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -26307,11 +26655,11 @@
   ],
   "costTotal": 6,
   "rarity": "Rare",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 2,
   "life": 6,
   "mana": 0,
-  "attack": 4,
+  "attack": 3,
   "defense": 0,
   "magic": 0,
   "resistance": 0,
@@ -29003,7 +29351,7 @@
   "movement": 0,
   "combat": "",
   "keywords": [],
-  "text": "Worker, [A]: Generate [Earth].",
+  "text": "[A]: Generate [Earth].",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -29576,7 +29924,7 @@
   "movement": 0,
   "combat": "Magical",
   "keywords": [],
-  "text": "Guardian Ability: At the beginning of your End Phase, if three or more cards have been milled from your deck this turn, you may put a card from your graveyard on the bottom of your deck.\nAbility: [1][Ice],[A]: Mill the top card of your deck. If it was a Spell, up to one target Summon gets +1M/+1R until the end of turn.",
+  "text": "Guardian Ability: At the beginning of your End Phase, if three or more cards were milled from your deck this turn, draw a card from your deck.\nAbility: [1][Ice],[A]: Mill the top card of your deck. If it was a Spell, up to one target Summon gets +1M/+1R until the end of turn.",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -32785,6 +33133,54 @@
   "imageHeight": 709
  },
  {
+  "id": "escape_maneuver",
+  "slug": "escape-maneuver",
+  "name": "Escape Maneuver",
+  "type": "Trap",
+  "typeLine": "Trap - Positionless",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Wind",
+  "elements": [
+   "Wind"
+  ],
+  "subtypes": [],
+  "cost": [
+   {
+    "n": "1",
+    "el": "wind"
+   }
+  ],
+  "costTotal": 1,
+  "rarity": "Common",
+  "set": "Base Starter Decks",
+  "limit": 4,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Activate this Trap only if a Summon you control becomes the target of a Spell, ability or attack an opponent controls.\nReturn that Summon to its owner's hand. If it's a Knight or Dragon, draw a card from your deck.",
+  "summonSpells": "",
+  "activationCost": [
+   {
+    "n": "1",
+    "el": "wind"
+   }
+  ],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/wind/escape-maneuver.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "essyr_heir_of_thornwood",
   "slug": "essyr-heir-of-thornwood",
   "name": "Essyr, the Heir of Thornwood",
@@ -32886,7 +33282,7 @@
   "cost": [],
   "costTotal": 0,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 15,
   "mana": null,
@@ -33691,6 +34087,44 @@
   "level": null,
   "duration": 3,
   "image": "/cards/neutral/fading-memory.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "faelan_white_sky_marshal",
+  "slug": "faelan-white-sky-marshal",
+  "name": "Faelan, White-Sky Marshal",
+  "type": "Guardian",
+  "typeLine": "Guardian",
+  "treasure": false,
+  "token": false,
+  "status": "guardian",
+  "group": "Wind",
+  "elements": [
+   "Wind"
+  ],
+  "subtypes": [],
+  "cost": [],
+  "costTotal": 0,
+  "rarity": "Common",
+  "set": "Base Starter Decks",
+  "limit": 3,
+  "life": 15,
+  "mana": null,
+  "attack": 3,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "Physical",
+  "keywords": [],
+  "text": "Guardian Ability: If you control no Summons at the beginning of your Draw Phase, you may reveal cards from the top of your deck until you reveal a Knight or Dragon card instead of drawing. Put that card into your hand and the rest on the bottom of your deck in a random order. If no Knight or Dragon card was revealed this way, draw a card from your deck instead.\nAbility: [1][1 Wind],[A]: Target Summon has Movement 3 until the end of turn. If it's a Knight or Dragon, it also gets +1A until the end of turn.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/wind/faelan-white-sky-marshal.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -34753,6 +35187,53 @@
   "imageHeight": 709
  },
  {
+  "id": "fields_gone_wild",
+  "slug": "fields-gone-wild",
+  "name": "Fields Gone Wild",
+  "type": "Treasure",
+  "typeLine": "Treasure",
+  "treasure": true,
+  "token": false,
+  "status": "pool",
+  "group": "Nature",
+  "elements": [
+   "Nature"
+  ],
+  "subtypes": [],
+  "cost": [
+   {
+    "n": "3",
+    "el": "neutral"
+   },
+   {
+    "n": "3",
+    "el": "nature"
+   }
+  ],
+  "costTotal": 6,
+  "rarity": "",
+  "set": "Base Starter Decks",
+  "limit": 1,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "As an additional cost to cast Fields Gone Wild, sacrifice any number of Workers you control.\nSpawn a Wild Beast token on your side of the board for each Worker sacrificed this way.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/nature/fields-gone-wild.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "fill_the_vault",
   "slug": "fill-the-vault",
   "name": "Fill the Vault",
@@ -34977,7 +35458,7 @@
   "movement": 0,
   "combat": "",
   "keywords": [],
-  "text": "Duration - Infinite\nCurse target player.\nThe cursed player's maximum hand size is 4.",
+  "text": "Duration - Infinite\nThe cursed player's maximum hand size is 4.",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -36052,7 +36533,7 @@
   ],
   "costTotal": 5,
   "rarity": "Rare",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 2,
   "life": 0,
   "mana": null,
@@ -36938,7 +37419,7 @@
   ],
   "costTotal": 1,
   "rarity": "",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 1,
   "life": 0,
   "mana": null,
@@ -38341,7 +38822,7 @@
   ],
   "costTotal": 1,
   "rarity": "Uncommon",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 0,
   "mana": null,
@@ -39623,7 +40104,7 @@
   ],
   "costTotal": 1,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 5,
   "life": 2,
   "mana": 0,
@@ -40415,7 +40896,7 @@
   "cost": [],
   "costTotal": 0,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 15,
   "mana": null,
@@ -43849,6 +44330,55 @@
   "imageHeight": 709
  },
  {
+  "id": "goblin_link",
+  "slug": "goblin-link",
+  "name": "Goblin Link",
+  "type": "Spell",
+  "typeLine": "Treasure Spell - Rune, Rune",
+  "treasure": true,
+  "token": false,
+  "status": "pool",
+  "group": "Earth",
+  "elements": [
+   "Earth"
+  ],
+  "subtypes": [
+   "Rune"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "neutral"
+   },
+   {
+    "n": "2",
+    "el": "earth"
+   }
+  ],
+  "costTotal": 3,
+  "rarity": "",
+  "set": "Base Starter Decks",
+  "limit": 1,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Each Goblin you control has each Skill any other Goblin you control has.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/earth/goblin-link.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "goblin_magma_ladler",
   "slug": "goblin-magma-ladler",
   "name": "Goblin Magma Ladler",
@@ -44783,7 +45313,7 @@
   "cost": [],
   "costTotal": 0,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 15,
   "mana": null,
@@ -45629,6 +46159,56 @@
   "level": null,
   "duration": null,
   "image": "/cards/earth/gravitational-pressure.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "great_sea_champion",
+  "slug": "great-sea-champion",
+  "name": "Great Sea Champion",
+  "type": "Summon",
+  "typeLine": "Summon - Nix, Warrior",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Water",
+  "elements": [
+   "Water"
+  ],
+  "subtypes": [
+   "Nix",
+   "Warrior"
+  ],
+  "cost": [
+   {
+    "n": "5",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "water"
+   }
+  ],
+  "costTotal": 6,
+  "rarity": "Common",
+  "set": "Base Starter Decks",
+  "limit": 3,
+  "life": 5,
+  "mana": 0,
+  "attack": 5,
+  "defense": 2,
+  "magic": 0,
+  "resistance": 1,
+  "movement": 1,
+  "combat": "Close Combat",
+  "keywords": [],
+  "text": "",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/water/great-sea-champion.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -46915,6 +47495,52 @@
   "image": "/cards/fire/guttless-count.webp",
   "imageWidth": 500,
   "imageHeight": 707
+ },
+ {
+  "id": "gwendolyn_fallen_lum_knight",
+  "slug": "gwendolyn-fallen-lum-knight",
+  "name": "Gwendolyn, Fallen Lum Knight",
+  "type": "Summon",
+  "typeLine": "Summon - Undead, Knight",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Darkness",
+  "elements": [
+   "Darkness"
+  ],
+  "subtypes": [
+   "Undead",
+   "Knight"
+  ],
+  "cost": [
+   {
+    "n": "2",
+    "el": "darkness"
+   }
+  ],
+  "costTotal": 2,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 2,
+  "mana": 0,
+  "attack": 2,
+  "defense": 1,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 2,
+  "combat": "Close Combat",
+  "keywords": [],
+  "text": "At the beginning of your Guardian Phase, choose one -\n- Target Summon gains -1A/-1D and loses 1 life.\n- Target Summon gains -1M/-1R and loses 1 life.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/darkness/gwendolyn-fallen-lum-knight.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
  },
  {
   "id": "haemophilia",
@@ -48594,7 +49220,7 @@
   ],
   "costTotal": 4,
   "rarity": "Uncommon",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 5,
   "mana": 0,
@@ -49010,6 +49636,58 @@
   "imageHeight": 709
  },
  {
+  "id": "hesk_the_last_furnace",
+  "slug": "hesk-the-last-furnace",
+  "name": "Hesk, the Last Furnace",
+  "type": "Summon",
+  "typeLine": "Summon - Cyclops, Shaman",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Fire",
+  "elements": [
+   "Fire"
+  ],
+  "subtypes": [
+   "Cyclops",
+   "Shaman"
+  ],
+  "cost": [
+   {
+    "n": "6",
+    "el": "neutral"
+   },
+   {
+    "n": "2",
+    "el": "fire"
+   }
+  ],
+  "costTotal": 8,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 8,
+  "mana": 0,
+  "attack": 5,
+  "defense": 1,
+  "magic": 3,
+  "resistance": 1,
+  "movement": 1,
+  "combat": "Dual Combat R1",
+  "keywords": [
+   "Manifest"
+  ],
+  "text": "Manifest - Hesk deals 3 direct damage to each other permanent and each Guardian.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/fire/hesk-the-last-furnace.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "hidden_blade",
   "slug": "hidden-blade",
   "name": "Hidden Blade",
@@ -49369,7 +50047,7 @@
   ],
   "costTotal": 1,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 5,
   "life": 2,
   "mana": 0,
@@ -49388,7 +50066,7 @@
   "duration": null,
   "image": "/cards/light/high-elf-foot-soldier.webp",
   "imageWidth": 500,
-  "imageHeight": 707
+  "imageHeight": 709
  },
  {
   "id": "high_sea_storm",
@@ -51692,7 +52370,7 @@
   ],
   "costTotal": 1,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 2,
   "mana": 0,
@@ -52291,8 +52969,10 @@
   "resistance": 0,
   "movement": 2,
   "combat": "Dual Combat R1",
-  "keywords": [],
-  "text": "This Summon's Attack, Defense, Magic and Resistance are each equal to the greatest of that stat among Frozen Summons, if that's greater than its printed value.",
+  "keywords": [
+   "Perpetual"
+  ],
+  "text": "Perpetual - This Summon gets +A/+D/+M/+R equal to the greatest Attack, Defense, Magic and Resistance among other Frozen Summons.",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -52725,6 +53405,58 @@
   "imageHeight": 709
  },
  {
+  "id": "icebrand_warlock",
+  "slug": "icebrand-warlock",
+  "name": "Icebrand Warlock",
+  "type": "Summon",
+  "typeLine": "Summon - Imp, Wizard",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Ice",
+  "elements": [
+   "Ice"
+  ],
+  "subtypes": [
+   "Imp",
+   "Wizard"
+  ],
+  "cost": [
+   {
+    "n": "3",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "ice"
+   }
+  ],
+  "costTotal": 4,
+  "rarity": "Common",
+  "set": "Base Starter Decks",
+  "limit": 4,
+  "life": 3,
+  "mana": 0,
+  "attack": 0,
+  "defense": 0,
+  "magic": 3,
+  "resistance": 0,
+  "movement": 2,
+  "combat": "Magic Combat R1",
+  "keywords": [
+   "Demise"
+  ],
+  "text": "Demise - Choose one -\n- Freeze target Summon.\n- Extend the Freeze of target Frozen Summon by 1.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/ice/icebrand-warlock.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "icefin_school",
   "slug": "icefin-school",
   "name": "Icefin School",
@@ -52831,7 +53563,7 @@
   ],
   "costTotal": 1,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 0,
   "mana": null,
@@ -52852,7 +53584,7 @@
   "duration": null,
   "image": "/cards/ice/icy-response.webp",
   "imageWidth": 500,
-  "imageHeight": 707
+  "imageHeight": 709
  },
  {
   "id": "icy_stare",
@@ -53637,6 +54369,55 @@
   "level": null,
   "duration": null,
   "image": "/cards/fire/incinerate-iron.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "incineration",
+  "slug": "incineration",
+  "name": "Incineration",
+  "type": "Spell",
+  "typeLine": "Spell - Quick, Quick",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Fire",
+  "elements": [
+   "Fire"
+  ],
+  "subtypes": [
+   "Quick"
+  ],
+  "cost": [
+   {
+    "n": "2",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "fire"
+   }
+  ],
+  "costTotal": 3,
+  "rarity": "Common",
+  "set": "Base Starter Decks",
+  "limit": 3,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Incineration deals 3 damage to target Summon and 1 damage to its controller's Guardian.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/fire/incineration.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -54913,7 +55694,7 @@
   "cost": [],
   "costTotal": 0,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 15,
   "mana": null,
@@ -54931,6 +55712,56 @@
   "level": null,
   "duration": null,
   "image": "/cards/water/istyr-guardian-of-the-sea.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "ithrel_reminiscing_elf",
+  "slug": "ithrel-reminiscing-elf",
+  "name": "Ithrel, Reminiscing Elf",
+  "type": "Summon",
+  "typeLine": "Summon - Elf, Mystic",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Ice",
+  "elements": [
+   "Ice"
+  ],
+  "subtypes": [
+   "Elf",
+   "Mystic"
+  ],
+  "cost": [
+   {
+    "n": "3",
+    "el": "neutral"
+   },
+   {
+    "n": "2",
+    "el": "ice"
+   }
+  ],
+  "costTotal": 5,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 6,
+  "mana": 4,
+  "attack": 2,
+  "defense": 1,
+  "magic": 2,
+  "resistance": 2,
+  "movement": 2,
+  "combat": "Dual Combat R2",
+  "keywords": [],
+  "text": "At the beginning of your Guardian Phase, each player mills the top card of their deck.\n[Summon Spell] Quick - Undo [1 Mana] - As an additional cost to cast Undo, send three cards from your graveyard into the void. Negate target Spell.",
+  "summonSpells": "Quick - Undo [1 Mana]: As an additional cost to cast Undo, send three cards from your graveyard into the void. Negate target Spell.",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/ice/ithrel-reminiscing-elf.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -56418,7 +57249,7 @@
   "movement": 0,
   "combat": "Physical",
   "keywords": [],
-  "text": "Guardian Ability: The first time each turn a Summon you control deals physical combat damage to a Frozen Summon, it deals that much damage plus 1 instead.\nAbility: [1][Ice],[A]: Target Frozen Summon stays Frozen one round longer. If it is on your side of the board, two rounds longer.",
+  "text": "Guardian Ability: The first time each turn a Summon you control deals physical combat damage to a Frozen Summon, it deals that much damage plus 1 instead.\nAbility: [1][Ice],[A]: Extend the Freeze of target Frozen Summon by 1. If it is on your side of the board, extend it by 2 instead.",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -57687,6 +58518,44 @@
   "level": null,
   "duration": null,
   "image": "/cards/earth/landslide.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "last_coin",
+  "slug": "last-coin",
+  "name": "Last Coin",
+  "type": "Treasure",
+  "typeLine": "Treasure",
+  "treasure": true,
+  "token": false,
+  "status": "pool",
+  "group": "Neutral",
+  "elements": [
+   "Neutral"
+  ],
+  "subtypes": [],
+  "cost": [],
+  "costTotal": 0,
+  "rarity": "",
+  "set": "",
+  "limit": "Unlimited",
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Draw a card from your deck.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/neutral/last-coin.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -60279,7 +61148,7 @@
   ],
   "costTotal": 2,
   "rarity": "Rare",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 2,
   "mana": 0,
@@ -63503,12 +64372,12 @@
   "movement": 0,
   "combat": "",
   "keywords": [],
-  "text": "Duration - 3\nAt the beginning of the cursed player's End Phase, they discard a card from their hand. If they can't, their Guardian loses 1 life and your Guardian gains 1 life.",
+  "text": "Duration - 4\nAt the beginning of the cursed player's End Phase, they discard a card from their hand. If they can't, their Guardian loses 1 life and your Guardian gains 1 life.",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
   "level": null,
-  "duration": 3,
+  "duration": 4,
   "image": "/cards/darkness/mind-siphon.webp",
   "imageWidth": 500,
   "imageHeight": 709
@@ -67862,7 +68731,7 @@
   ],
   "costTotal": 2,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 2,
   "mana": 0,
@@ -72628,7 +73497,7 @@
   ],
   "costTotal": 5,
   "rarity": "Rare",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 4,
   "mana": 0,
@@ -77884,7 +78753,7 @@
   ],
   "costTotal": 2,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 0,
   "mana": null,
@@ -77903,7 +78772,7 @@
   "duration": null,
   "image": "/cards/light/ready-the-troops.webp",
   "imageWidth": 500,
-  "imageHeight": 707
+  "imageHeight": 709
  },
  {
   "id": "reaper_of_spirits",
@@ -78779,7 +79648,7 @@
   ],
   "costTotal": 3,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 1,
   "mana": 0,
@@ -79627,7 +80496,7 @@
   "movement": 0,
   "combat": "",
   "keywords": [],
-  "text": "Choose one:\n- Destroy target Frozen Summon.\n- Freeze target Summon and put three Time Counters on it. Instead of reactivating in its controller's Active Phase, remove a Time Counter from it. When the last one is removed, it is no longer Frozen.",
+  "text": "Choose one:\n- Destroy target Frozen Summon.\n- Freeze target Summon for [Duration 3].",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -80288,7 +81157,7 @@
   ],
   "costTotal": 1,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 0,
   "mana": null,
@@ -81303,6 +82172,56 @@
   "imageHeight": 709
  },
  {
+  "id": "rotcap_the_decomposer",
+  "slug": "rotcap-the-decomposer",
+  "name": "Rotcap, the Decomposer",
+  "type": "Summon",
+  "typeLine": "Summon - Fungus, Shaman",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Nature",
+  "elements": [
+   "Nature"
+  ],
+  "subtypes": [
+   "Fungus",
+   "Shaman"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "nature"
+   }
+  ],
+  "costTotal": 2,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 0,
+  "mana": 0,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 2,
+  "combat": "Close Combat",
+  "keywords": [],
+  "text": "As an additional cost to cast Rotcap, discard any number of Worker cards from your hand and/or sacrifice any number of Workers you control, at least one in all.\nRotcap's Attack and max Life are each equal to the number of Worker cards in your graveyard.\n[1][1 Nature], Sacrifice a Worker: Rotcap persists until the end of turn. Use this ability only once per turn.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/nature/rotcap-the-decomposer.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "roused_from_the_den",
   "slug": "roused-from-the-den",
   "name": "Roused from the Den",
@@ -81540,6 +82459,56 @@
   "level": null,
   "duration": null,
   "image": "/cards/light/royal-lion-token.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "rubea_white_sky_racer",
+  "slug": "rubea-white-sky-racer",
+  "name": "Rubea, White-Sky Racer",
+  "type": "Summon",
+  "typeLine": "Summon - Human, Knight",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Wind",
+  "elements": [
+   "Wind"
+  ],
+  "subtypes": [
+   "Human",
+   "Knight"
+  ],
+  "cost": [
+   {
+    "n": "3",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "wind"
+   }
+  ],
+  "costTotal": 4,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 4,
+  "mana": 0,
+  "attack": 3,
+  "defense": 1,
+  "magic": 0,
+  "resistance": 1,
+  "movement": 2,
+  "combat": "Close Combat",
+  "keywords": [],
+  "text": "As long as you control a Dragon, Rubea has Flying, Zealing and Movement 3.\n[X][2 Wind]: Target attacking Summon or Guardian gets -XA/-XM until the end of turn.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/wind/rubea-white-sky-racer.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -84394,7 +85363,7 @@
   ],
   "costTotal": 4,
   "rarity": "Rare",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 2,
   "life": 0,
   "mana": null,
@@ -85181,6 +86150,51 @@
   "level": null,
   "duration": null,
   "image": "/cards/fire/seeing-red.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "seen_it_coming",
+  "slug": "seen-it-coming",
+  "name": "Seen It Coming",
+  "type": "Spell",
+  "typeLine": "Spell - Quick, Quick",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Water",
+  "elements": [
+   "Water"
+  ],
+  "subtypes": [
+   "Quick"
+  ],
+  "cost": [
+   {
+    "n": "2",
+    "el": "water"
+   }
+  ],
+  "costTotal": 2,
+  "rarity": "Uncommon",
+  "set": "Base Starter Decks",
+  "limit": 3,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Negate target Incantation. Cast Seen It Coming only if you've drawn a card from your deck this turn.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/water/seen-it-coming.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -88611,6 +89625,56 @@
   "imageHeight": 709
  },
  {
+  "id": "skarg_tyrannical_hobgoblin",
+  "slug": "skarg-tyrannical-hobgoblin",
+  "name": "Skarg, Tyrannical Hobgoblin",
+  "type": "Summon",
+  "typeLine": "Summon - Goblin, Warrior",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Earth",
+  "elements": [
+   "Earth"
+  ],
+  "subtypes": [
+   "Goblin",
+   "Warrior"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "neutral"
+   },
+   {
+    "n": "2",
+    "el": "earth"
+   }
+  ],
+  "costTotal": 3,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 4,
+  "mana": 0,
+  "attack": 4,
+  "defense": 1,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 2,
+  "combat": "Close Combat",
+  "keywords": [],
+  "text": "[1][1 Earth]: Target other Goblin gets +2A until the end of turn. Sacrifice it at the beginning of the next End Phase.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/earth/skarg-tyrannical-hobgoblin.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "skeletal_wall",
   "slug": "skeletal-wall",
   "name": "Skeletal Wall",
@@ -89151,7 +90215,7 @@
   ],
   "costTotal": 2,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 2,
   "mana": 0,
@@ -90916,7 +91980,7 @@
   "duration": null,
   "image": "/cards/ice/snow-glider.webp",
   "imageWidth": 500,
-  "imageHeight": 707
+  "imageHeight": 709
  },
  {
   "id": "snow_glutton",
@@ -94283,7 +95347,7 @@
   ],
   "costTotal": 3,
   "rarity": "",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 1,
   "life": 0,
   "mana": null,
@@ -95251,7 +96315,7 @@
   ],
   "costTotal": 2,
   "rarity": "",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 1,
   "life": 0,
   "mana": null,
@@ -95931,7 +96995,7 @@
   "keywords": [
    "Perpetual"
   ],
-  "text": "Perpetual - Summons that become Frozen are Frozen for [Duration 2].",
+  "text": "Perpetual - Whenever a Summon becomes Frozen, extend its Freeze by 1.",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -98464,7 +99528,7 @@
   "movement": 0,
   "combat": "",
   "keywords": [],
-  "text": "Worker, [A]: Generate [Fire].",
+  "text": "[A]: Generate [Fire].",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
@@ -98472,7 +99536,7 @@
   "duration": null,
   "image": "/cards/fire/sulfur-miner.webp",
   "imageWidth": 500,
-  "imageHeight": 707
+  "imageHeight": 709
  },
  {
   "id": "summit_giant",
@@ -99141,6 +100205,55 @@
   "level": null,
   "duration": null,
   "image": "/cards/light/sunwing-medic.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "supercharge",
+  "slug": "supercharge",
+  "name": "Supercharge",
+  "type": "Spell",
+  "typeLine": "Spell - Enchantment, Enchantment",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Lightning",
+  "elements": [
+   "Lightning"
+  ],
+  "subtypes": [
+   "Enchantment"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "lightning"
+   }
+  ],
+  "costTotal": 2,
+  "rarity": "Uncommon",
+  "set": "Base Starter Decks",
+  "limit": 3,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Enchant Summon\nEnchanted Summon gets +1A/+1M for each Energy in your storage beyond the fifth.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/lightning/supercharge.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -100577,7 +101690,7 @@
   "cost": [],
   "costTotal": 0,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 15,
   "mana": null,
@@ -105414,7 +106527,7 @@
   ],
   "costTotal": 6,
   "rarity": "Rare",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 2,
   "life": 6,
   "mana": 0,
@@ -106165,7 +107278,7 @@
   "cost": [],
   "costTotal": 0,
   "rarity": "Common",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 3,
   "life": 15,
   "mana": null,
@@ -107141,7 +108254,7 @@
   ],
   "costTotal": 3,
   "rarity": "",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 1,
   "life": 0,
   "mana": null,
@@ -107160,7 +108273,7 @@
   "duration": null,
   "image": "/cards/ice/trapped-winter.webp",
   "imageWidth": 500,
-  "imageHeight": 707
+  "imageHeight": 709
  },
  {
   "id": "trapsmiths_kit",
@@ -114625,6 +115738,55 @@
   "imageHeight": 709
  },
  {
+  "id": "wave_of_weakness",
+  "slug": "wave-of-weakness",
+  "name": "Wave of Weakness",
+  "type": "Spell",
+  "typeLine": "Spell - Hex, Hex",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Darkness",
+  "elements": [
+   "Darkness"
+  ],
+  "subtypes": [
+   "Hex"
+  ],
+  "cost": [
+   {
+    "n": "2",
+    "el": "neutral"
+   },
+   {
+    "n": "2",
+    "el": "darkness"
+   }
+  ],
+  "costTotal": 4,
+  "rarity": "Uncommon",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Each Summon loses 2 life and gets -2A/-2D/-2M/-2R until the end of turn.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/darkness/wave-of-weakness.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "wayfinders_mantle",
   "slug": "wayfinders-mantle",
   "name": "Wayfinder's Mantle",
@@ -114702,7 +115864,7 @@
   ],
   "costTotal": 5,
   "rarity": "Uncommon",
-  "set": "",
+  "set": "Base Starter Decks",
   "limit": 4,
   "life": 5,
   "mana": 0,
@@ -115539,6 +116701,56 @@
   "imageHeight": 709
  },
  {
+  "id": "white_sky_battle_helmet",
+  "slug": "white-sky-battle-helmet",
+  "name": "White-Sky Battle Helmet",
+  "type": "Item",
+  "typeLine": "Treasure Item - Equipment, Armor",
+  "treasure": true,
+  "token": false,
+  "status": "pool",
+  "group": "Wind",
+  "elements": [
+   "Wind"
+  ],
+  "subtypes": [
+   "Equipment",
+   "Armor"
+  ],
+  "cost": [
+   {
+    "n": "1",
+    "el": "neutral"
+   },
+   {
+    "n": "1",
+    "el": "wind"
+   }
+  ],
+  "costTotal": 2,
+  "rarity": "",
+  "set": "Base Starter Decks",
+  "limit": 1,
+  "life": 0,
+  "mana": null,
+  "attack": 0,
+  "defense": 0,
+  "magic": 0,
+  "resistance": 0,
+  "movement": 0,
+  "combat": "",
+  "keywords": [],
+  "text": "Durability 4\nEquipped Summon gets +1D/+1R.\nSpells and abilities your opponents control that target equipped Summon cost [4] more.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/wind/white-sky-battle-helmet.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
   "id": "white_sky_elite",
   "slug": "white-sky-elite",
   "name": "White-Sky Elite",
@@ -115692,6 +116904,60 @@
   "level": null,
   "duration": null,
   "image": "/cards/wind/white-sky-plate-glider.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "white_sky_tactician",
+  "slug": "white-sky-tactician",
+  "name": "White-Sky Tactician",
+  "type": "Summon",
+  "typeLine": "Summon - Human, Dragon, Knight",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Wind",
+  "elements": [
+   "Wind"
+  ],
+  "subtypes": [
+   "Human",
+   "Dragon",
+   "Knight"
+  ],
+  "cost": [
+   {
+    "n": "2",
+    "el": "neutral"
+   },
+   {
+    "n": "2",
+    "el": "wind"
+   }
+  ],
+  "costTotal": 4,
+  "rarity": "Uncommon",
+  "set": "Base Starter Decks",
+  "limit": 3,
+  "life": 3,
+  "mana": 0,
+  "attack": 3,
+  "defense": 1,
+  "magic": 0,
+  "resistance": 1,
+  "movement": 2,
+  "combat": "Close Combat",
+  "keywords": [
+   "Flying",
+   "Manifest"
+  ],
+  "text": "Flying\nManifest - Each enemy Summon gets -1A/-1M until your next Active Phase.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/wind/white-sky-tactician.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },
@@ -118712,6 +119978,52 @@
   "level": null,
   "duration": null,
   "image": "/cards/ice/yuki-onna-guide.webp",
+  "imageWidth": 500,
+  "imageHeight": 709
+ },
+ {
+  "id": "zett_the_unstable",
+  "slug": "zett-the-unstable",
+  "name": "Zett the Unstable",
+  "type": "Summon",
+  "typeLine": "Summon - Elemental, Wizard",
+  "treasure": false,
+  "token": false,
+  "status": "pool",
+  "group": "Lightning",
+  "elements": [
+   "Lightning"
+  ],
+  "subtypes": [
+   "Elemental",
+   "Wizard"
+  ],
+  "cost": [
+   {
+    "n": "3",
+    "el": "lightning"
+   }
+  ],
+  "costTotal": 3,
+  "rarity": "Special Rare",
+  "set": "Base Starter Decks",
+  "limit": 2,
+  "life": 3,
+  "mana": 0,
+  "attack": 0,
+  "defense": 0,
+  "magic": 3,
+  "resistance": 2,
+  "movement": 2,
+  "combat": "Magic Combat R1",
+  "keywords": [],
+  "text": "At the beginning of your End Phase, discard all Energy in your storage. Zett deals 1 magic damage to each other deactivated Summon for each Lightning Energy discarded this way. If 5 or more Energy was discarded this way, sacrifice Zett.",
+  "summonSpells": "",
+  "activationCost": [],
+  "workerCost": null,
+  "level": null,
+  "duration": null,
+  "image": "/cards/lightning/zett-the-unstable.webp",
   "imageWidth": 500,
   "imageHeight": 709
  },

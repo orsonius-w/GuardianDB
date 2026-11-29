@@ -1,55 +1,55 @@
 {
- "version": "Alpha 0.3.209b",
- "build": 1051,
- "synced": "2026-11-28",
+ "version": "Alpha 0.3.210k",
+ "build": 1066,
+ "synced": "2026-11-29",
  "notes": [
   {
-   "build": 1051,
-   "date": "2026-11-28",
-   "version": "0.3.209b",
-   "body": "- **Faces with your new art**: Brutal Warlord, Levitas, Reluctant Brute, Quatl Intimidation, Shyrad's Visions and the Bolt Double Team token were still drawn from their old pictures. Advanced Recruiters and Neo-Sol Crusader had art but no face of their own. All eight are redrawn; no card's face is older than its art now."
+   "build": 1066,
+   "date": "2026-11-30",
+   "version": "0.3.210k",
+   "body": "- **Solo Play: Continue** goes back to the opponents. If the match opened a level or revealed an opponent, that one is chosen and lit up for a moment; otherwise the same opponent stays chosen. (The \"Opponents\" button did the same and is gone; Rematch is unchanged.)\n- **Reconsider** discards a card after drawing two. Nobody was asked for it.\n- **Every card's paragraphs stand a little apart**, where the text box has the room; no text got smaller. The faces are drawn anew once, in the background.\n- **Larger text:** Forbidden Resonator, Curse of the Tinderbox.\n- **New pictures:** Sulfur Miner and Snow Glider (they also say \"[A]: Generate ...\" like the other Workers, and so does Dwarven Smith), Rampage Beast on the board, Heavy Armed Knight and Marching Spear Fighter on the board, Streak of Bad Luck.\n- **Avatars:** fifteen Base Set Guardians can be chosen."
   },
   {
-   "build": 1050,
-   "date": "2026-11-28",
-   "version": "0.3.209a",
-   "body": "- **The computer and Wystan**: it gives a Squire +1A/+1D only before its attacks, and only when that Squire can still attack a Summon or your Guardian. With no Squire it still spawns one.\n- **The computer and Cuetla**: it uses her [A] in your Guardian Phase, on the strongest enemy Summon on its side of the board, so that Summon can't attack that turn. Before, it used her on its own turn, and the Summon simply reactivated. You can use her there too: your opponent's Guardian Phase stops for you whenever Cuetla has a target.\n- **Card limits on the live faces**: Ready the Troops, High Elf Foot Soldier, Icy Response, Snow-Slide Penguin and 22 more cards showed no limit number when the game drew their face itself. Eight faces with your art were redrawn with it.\n- **New art**: Nameless Assassin, Nameless Soldier, Nameless Mage, Nameless Spell Master (your \"Nameless Sage\"), Preparations for the Ritual, Flaming Minds, Plasma Specter and Auviin, the Stagnant have faces drawn from it; Elihem Elite and Auviin have new board pictures."
+   "build": 1065,
+   "date": "2026-11-29",
+   "version": "0.3.210j",
+   "body": "**Achievements: 147 new ones, and they pay** (coins, Shards, Aether Dust - in the personal account only, until coins are for everybody).\n- **Element Mastery:** three goals for each element, in three steps, counted over all your games; a title for each element when all nine steps are done.\n- **Solo Play, Collection, Progress, Challenge:** opponents beaten, boosters opened, cards owned, Draft runs, Singleton and Pauper wins, Never Set Foot, Not One Step, Counterpunch, Fast Lane and more. Four new hidden ones.\n- Easy ones pay nothing; the others 10, 20, 30 or 50 coins, once, the moment they are unlocked. What a game unlocked is named with its coins; what you unlock in the shop or the Deck Builder is shown on the screen.\n- **Profile:** six groups; a goal in steps is one card, with what it pays.\n- The counters start with this build: games played before it count for the old achievements only.\n\n**Solo Play:** Gemel shows only the level there is."
   },
   {
-   "build": 1049,
-   "date": "2026-11-27",
-   "version": "0.3.209",
-   "body": "**The Neutral Base Set: 45 cards any deck can play.** That completes the Base Set's Neutral cards (24 Common, 18 Uncommon, 10 Rare, and the 12 Treasures).\n- **The Nameless**: Soldier, Mage, Assassin and Spell Master, with Herald of the Nameless to lead them and Nameless Champion for an all-Neutral deck.\n- **Traps**: Mechanic Trickster, Silent Assassin, Scrap Collector and Kobold Trapmaster to play around them; Pitfall, Close Call, Streak of Bad Luck, Unlucky Impact, Rigged Battlefield and Circle of Protection.\n- **Equipment**: Side Arm and Buckler, Francisca, Shattering Gauntlets, Ring of the Lonely, Combat Harness, and Master Artificer to find them.\n- **Workers and Buildings**: Quest Board, Beast of Burden, Hoarding Chipmunk, Guild Hall, Public Library, and Automaton Foundry with its Automatons.\n- **And**: Disarm, Dismantle (Neutral's answer to an Item, Building or Terrain), Benediction, Molding Life (a Shapeshifter that picks its element and tribe), Preparations for the Ritual, Sage Mystic, Wandering Merchant, Wandering Pegasus, Warded Automaton, Watchful Guard, Wasteful Kobold, Loyal Hound, Marching Spearfighter, Mercenary Warlord, Heavy Armed Knight, Kobold Sapper and Attuning Prism.\n- **Set changes, from the Slot Tracker**: Aether Crystal Cluster, Totem of the Many and Smuggler's Run join the Base Set. Guild Receptionist, Hired Hand and Finger Pillory are in Expansion 1 now, with the three two-element Workers.\n\nYour notes:\n- **Sort your hand by drag and drop**: let go of a card over your own hand and it moves to that place. This works for cards you can't play right now too. Offline games only for now; online, the other player's screen would not follow the new order.\n- **A Frozen Summon shows how long**: its Frozen badge always carries a number, the Active Phases it will sit out (1 for a plain Freeze).\n- **Stagnation's upkeep** is shown on the Stack as it triggers.\n- **Thicket Runners** no longer offers to decline: you must choose a Nature Summon to return.\n- **No Risk No Reward**: the second offer waits until the cards you drew have landed in your hand, so you see them first.\n- **Caltrops wear out**: each time they bite, one Caltrops on that field is used up.\n- **Neutral circles**: a Neutral Trap wears your new Trap symbol, a Neutral Building your Building ball (a Tower its own), a Neutral Worker the Summon square. Every Neutral Trap, Building and Worker face was redrawn."
+   "build": 1064,
+   "date": "2026-11-29",
+   "version": "0.3.210i",
+   "body": "- **Solo Play: an opponent rests.** After five paid wins against it at one level it pays nothing there until you have won two paid matches against others. You can still fight it for practice. The opponent's page and the rewards screen say so.\n- **Solo Play: Gemel** appears when all nine opponents of the start are beaten at Clash.\n- The rewards screen no longer announces an opponent that has no deck yet."
   },
   {
-   "build": 1048,
-   "date": "2026-11-27",
-   "version": "0.3.208c",
-   "body": "- **Lone Dwarf** shows its new artwork (the face is drawn from it, Defense 0)."
+   "build": 1063,
+   "date": "2026-11-29",
+   "version": "0.3.210h",
+   "body": "- **Last Coin** (a Treasure, 0: \"Draw a card from your deck.\") is in the Deck Builder. It is free for everyone and goes into a Treasure Chest in any number, like the basic Workers into a deck. Shift+click fills the chest with it.\n- **The Base Set Sealed Box** (the shop, 60 coins): a random Guardian, 22 Commons, 8 Uncommons, 2 Rares and 2 Treasures of its element and Neutral, and three boosters. The Guardian lies face down until you click it.\n- **Solo Play: nine opponents with all three levels** - Wystan, Varkath, Gruthak, Kailo, Durna, Corvane, Cuetla, Eirwen and Bramwyn - and Maelis' Bout. Eirwen and Bramwyn are the Ice and Nature opponents of the start (it was Kaldrun and Lethariel, who come after them). A hidden one has a deck too.\n- A saved deck named \"Gruthak_bot_easy\" is played by the easy rules too; only \"... bot easy\" was.\n- The match score's Spellcaster no longer counts a Treasure that is no Spell.\n- New portraits: Bramwyn, Durna, Eirwen, Gerrik, Ilyra, Ishaan, Oriel, Ottavio."
   },
   {
-   "build": 1047,
-   "date": "2026-11-27",
-   "version": "0.3.208b",
-   "body": "- **Shocked is +2 damage, not double.** A Shocked Summon or Guardian takes 2 extra damage from the next source, then Shocked is removed. The +2 comes before Defense and Resistance, as the doubling did, so a 1-damage ping into Defense 1 deals 2. Forked Sky's reminder text, the glossary and the codex say so, and the computer counts it the same way.\n- **Charged Air wears out**: each time it fires (a Shock or the 3 damage), it takes a Doom Counter, and at five it is sacrificed. Its tile shows the count.\n- **Lone Dwarf**: base Defense 0. Loner still gives +2A/+2D.\n- **Roldage, Polar Hunter**: his [A] freezes a damaged Summon on your side of the board, whoever controls it."
+   "build": 1062,
+   "date": "2026-11-29",
+   "version": "0.3.210g",
+   "body": "**Solo Play:** a card won at Clash is a Common or an Uncommon, at Ordeal a Rare or a Treasure. Five wins at Ordeal against a Guardian give you that Guardian."
   },
   {
-   "build": 1046,
-   "date": "2026-11-27",
-   "version": "0.3.208a",
-   "body": "Your answers on 1045:\n- **Gallowmire on the Stack**: a Terrain in the Stack fan now fits inside its own slot, still on its side, so the card under it stays visible. At the presenter's size it reached past its slot and covered that card. The big presentation keeps its full size.\n- **Rain of Fire on a Building** (and any pick that may take a Building or a Permanents-box card): the Building glows like a Summon, and a chosen one turns the chosen colour. Before, it had only a faint outline, and choosing it changed nothing you could see.\n- **The Grey Wolf** barks when it arrives. A token spawned by an effect had no entrance sound at all, so what you heard was the enemy Summon whose arrival set off Hunted by Wolves. Every spawned Summon token now plays its own entrance.\n- **Stonewall Retort**: your numbers (Defense 4, one Chest card) deal 5 through the real screen. It is in the probe now, unchanged."
+   "build": 1061,
+   "date": "2026-11-29",
+   "version": "0.3.210f",
+   "body": "**Solo Play: the opponents** - in the personal account, and on the designer's machine without rewards.\n- The twenty Base Set Guardians as opponents, one of each element at the start. An element's other one comes with five wins against the first, or when you beat it at Clash. Unknown ones are a \"?\". An opponent appears once it has a deck: Wystan and Maelis so far.\n- Three difficulties: Bout, Clash, Ordeal. Three match wins open the next.\n- **Bout** pays 1 coin a win. **Clash** and **Ordeal** pay in a Best of 3: the match score opens a reward every 10 points - a coin, a Shard or a card (Ordeal: doubled). The first win at a level pays 5 / 8 / 12 coins. A loss pays nothing.\n- The rewards are paid the moment the match is won, and shown on their own screen.\n- You fight with a deck of your own (Standard, every card owned). Bot Play is now \"Free match\" on this screen."
   },
   {
-   "build": 1045,
-   "date": "2026-11-27",
-   "version": "0.3.208",
-   "body": "**A Base Set Draft deals you Base Set Guardians.** For each of your three elements you're offered one of its two Base Set Guardians, at random. In about one run in three, one of the three is swapped for a Neutral one (Gemel or Ottavio). The computer's opponents draft a Base Set Guardian too. A Neutral Guardian's suggested deck leans on the element you picked most.\n\nFrom your games:\n- **Wystan** asks \"pay [2] to draw\" on your second attacker again. His trigger, Durna's +1D, Mark of the Chosen and Hog Chase only fired for attackers with Assault. Now every attack sets them off.\n- **Raven's Nest** can enchant a deactivated Worker. When several identical Workers share a tile, it picks one that stays open, if the others can pay. Auto Pay no longer taps the Worker it is enchanting while others can pay.\n- **Sabotage** (and any \"target permanent\" Spell) can target a Worker that was tapped for Energy.\n- **Failed Manifestation** and other Quick Spells count their discounts (Seastar's [1]) when the game decides whether you can respond.\n- **Patriarch's Mask**: any player may use its [6] ability. You pay, it is sacrificed, and its controller draws two cards and gains 4 life.\n- **Mask of Legends** makes its Legendary Hero once.\n- **Convergence**: once per turn (the card now says so).\n- **Water Breather**: no upkeep in any aquatic Terrain (a Sea, Lake, River or Bog), not only a Sea.\n- **Mill means any card going from your deck to your graveyard.** Northern Lore's rest (and every look or reveal that sends cards there) now sets off mill effects and counts as milled cards.\n- **Buried Alive**: what was attached to the Summon falls off (Rootcradle Dragon's Enchantment went with it).\n- **Revealed cards stay visible** in your opponent's hand until they leave it.\n- **Wyrm Egg** shows its hatch counters.\n- **A Guardian's trigger on the Stack** shows its Gabl, not its [A] ability (Tonath's End Phase life).\n- **The computer** no longer puts Magic-only buffs (Spewing Sparks) on Summons that deal no Magic.\n- **Your name** is edited on the Profile screen now: click it, type, press Enter.\n- **Hail Splinters**, Greater Mullagh and Encasement show their limit."
+   "build": 1060,
+   "date": "2026-11-29",
+   "version": "0.3.210e",
+   "body": "**Boosters:** the special slot is a foil in 20% of the packs (it was 25%)."
   },
   {
-   "build": 1044,
-   "date": "2026-11-26",
-   "version": "0.3.207",
-   "body": "**The Base Set swaps four cards.** Four new cards join it, each with your art, and four leave it. The cards that leave stay in the game.\n\n- **In:** **Spear Master** (Light, Uncommon: [3][2 Light] gives Soldiers you control +1A until the end of turn, as often as you pay). **Terrorizer** (Darkness, Uncommon: Flying; whenever it deals damage, the opponent discards a card at random, or their Guardian loses 1 life). **Spike Gloves** (Earth, Rare Equipment: +1D, then +XA where X is the Defense; a melee hit may deal 1 to each enemy Summon). **Chilly Presence** (Ice, Uncommon Enchantment: whenever the enchanted Summon deals combat damage, you may freeze a deactivated Summon).\n- **Out of the Base Set:** Veteran of the Line, Nightmare Eater, Armorcrusher, Inscription of Binding.\n- **Watched Over** changed: the Base Set has no Onslaught now. The enchanted Summon has \"Resonance - Whenever this Summon deals damage, your Guardian gains 1 life.\"\n- **Kailo, Nix Chieftain** has the Gabl you wrote: \"Once per turn, whenever a Nix you control perishes, look at the top card of your deck. You may put it on the bottom.\" (1043 had wired an older Guardian Phase look.)\n- **Counting cards show their count in your hand.** For example, Hallowed Jötunn reads \"(Now: 3)\" with three Summons in your graveyard. This works for any card whose text says \"for each ...\" something the game can count before it resolves.\n- **Deck Builder:** sorting by cost puts the Guardians first. A rarity filter leaves Treasures (and Guardians) out.\n- **Ashka, Pyre-Tongue** (the computer's) uses her Abl only as it is about to cast a Spell that deals damage.\n- **Wanderlust**'s draw when a Summon returns to your hand now goes on the Stack.\n- **Sol Devotion Angel** shows the symbol of the element it chose on its board piece. The choice box has each element's symbol and is no longer cut off."
+   "build": 1059,
+   "date": "2026-11-29",
+   "version": "0.3.210d",
+   "body": "**The shop and the booster opening** - in the personal account only, until coins can be earned.\n- **The shop** (home screen): Renard, the Base Set booster (10 coins) and the nine starter decks (40 coins, one of each). A deck bought is in your collection and in your deck list.\n- **Boosters:** 11 Commons, 3 Uncommons, a special slot (a Common, or a quarter of the time a foil of any card) and a Rare, which a Treasure or a Guardian can replace. Five covers.\n- **Opening:** click the pack, sixteen cards are dealt, the Rare stays face down until you click it. \"Open all\" shows the rest at once. Right-click shows a card large. The cards are yours from the moment you pay, so closing the game in the middle loses nothing."
   }
  ]
 }

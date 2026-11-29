@@ -32,7 +32,7 @@ export const ELEMENTS = [
 
 export const TYPES = ["Guardian", "Summon", "Spell", "Trap", "Item", "Worker", "Building", "Terrain", "Event", "Treasure"];
 export const RARITIES = ["Common", "Uncommon", "Rare", "Special Rare"];
-export const SETS = ["Base Set"];
+export const SETS = ["Base Set", "Base Starter Decks"];
 
 export const keywordSlug = (k: string) => k.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 

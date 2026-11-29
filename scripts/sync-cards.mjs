@@ -102,7 +102,7 @@ function typeLine(r, type) {
 }
 
 // card_set column -> the set name shown on the site ("" = not in a set yet)
-const SETS = { base: "Base Set", expansion_1: "Expansion 1" };
+const SETS = { base: "Base Set", base_starter: "Base Starter Decks", expansion_1: "Expansion 1" };
 
 const slugify = (id) => id.toLowerCase().replace(/_/g, "-").replace(/[^a-z0-9-]/g, "").replace(/-+/g, "-");
 
