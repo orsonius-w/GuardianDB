@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://guardiancg.netlify.app/sitemap-index.xml
+Sitemap: https://www.guardianccg.com/sitemap-index.xml
