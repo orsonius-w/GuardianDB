@@ -1,7 +1,7 @@
 # Guardian website
 
 The website for Guardian, the tactical-grid card game: a card gallery, the rules wiki, news and downloads.
-Live at https://guardiancg.netlify.app. It's built with [Astro](https://astro.build) as a fully static site and hosted on Netlify.
+Live at https://www.guardianccg.com. It's built with [Astro](https://astro.build) as a fully static site and hosted on Netlify.
 
 ## Everyday commands
 

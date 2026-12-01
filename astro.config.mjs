@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 
 // Fully static site: `npm run build` writes plain HTML to dist/, Netlify serves it from its CDN.
 export default defineConfig({
-  site: "https://guardiancg.netlify.app",
+  site: "https://www.guardianccg.com",
   integrations: [icon(), mdx(), sitemap()],
   trailingSlash: "ignore",
 });

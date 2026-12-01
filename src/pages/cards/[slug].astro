@@ -24,7 +24,7 @@ const description = `${card.typeLine} — ${card.text.replace(/\s+/g, " ").slice
   title={`${card.name} | Guardian`}
   description={description}
   image={card.image ?? undefined}
-  url={`https://guardiancg.netlify.app/cards/${card.slug}/`}
+  url={new URL(`/cards/${card.slug}/`, Astro.site).href}
 >
   <Pagesection size="md">
     <p class="crumbs">
