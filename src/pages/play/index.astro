@@ -52,7 +52,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numer
       <div><h3>Tournament</h3><p>Sixteen decks, Swiss rounds or a knockout bracket. Enter with your own deck or watch the computer play it out.</p></div>
       <div><h3>Story campaign</h3><p>Follow Talas, a Light Guardian, through battles that teach the game step by step.</p><span class="tag">In progress</span></div>
       <div><h3>Hot-seat</h3><p>Two players on one screen, one game or a best of three.</p></div>
-      <div class="soon"><h3>Dungeon</h3><p>A roguelike run with a deck that grows as you go.</p><span class="tag">Coming</span></div>
+      <div><h3>Dungeon</h3><p>Take Salvian and his small deck into Tocaquatl, a roguelike run where damage stays with you and your deck grows. <a href="/news/2026-12-dungeon-open/">How it works</a></p><span class="tag">Test version</span></div>
     </div>
     <p class="deck-cta">Not sure what to play? Browse the <a href="/decks/">starter decks</a>.</p>
   </Pagesection>
@@ -104,7 +104,7 @@ const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numer
     h3 { font-size: var(--fs-lg); margin-block: 0 0.4em; }
     p { margin: 0; color: var(--clr-neutral-200); }
   }
-  .tag { position: absolute; top: 0.9rem; right: 0.9rem; padding: 0.1rem 0.6rem; border-radius: var(--radius-full); font-size: var(--fs-xs); background: hsl(40 100% 60% / 0.16); color: var(--clr-accent); text-transform: uppercase; letter-spacing: 0.5px; }
+  .tag { display: inline-block; margin-top: 0.7rem; padding: 0.1rem 0.6rem; border-radius: var(--radius-full); font-size: var(--fs-xs); background: hsl(40 100% 60% / 0.16); color: var(--clr-accent); text-transform: uppercase; letter-spacing: 0.5px; }
   .deck-cta { margin-block-start: 1rem; color: var(--clr-neutral-200); }
 
   .install { max-width: 60rem; ul { display: grid; gap: 0.5rem; } code { font-family: monospace; padding: 0 0.3em; background: hsl(0 0 100 / 0.08); border-radius: 3px; } }
