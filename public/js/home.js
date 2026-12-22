@@ -32,7 +32,7 @@ $('#wl').onclick=async()=>{if(!$('#wl').classList.contains('t')||busy)return;con
 const fit=()=>{const b=$('.sw'),k=Math.min(b.clientWidth/980,Math.max((innerHeight-235)/880,.72),1.12);b.style.setProperty('--k',k)};fit();addEventListener('resize',fit);start();
 // ---------- elements
 const E=[['light','Light','wystan','Wystan, Banner-Captain','Knights and angels in close formation. Light heals its own, arms them well and punishes those who break the peace.',['lum-knight-captain','sol-devotion-angel','banner-of-war']],
-['darkness','Darkness','tonath','Tonath, the Manipulator','What dies can be used again. Darkness draws on the graveyard, and its strongest servants demand a price.',['gwendolyn-fallen-lum-knight','dragon-of-rot','soul-of-the-lich']],
+['darkness','Darkness','tonath','Tonath, the Manipulator','What perishes can be used again. Darkness draws on the graveyard, and its strongest servants demand a price.',['gwendolyn-fallen-lum-knight','dragon-of-rot','soul-of-the-lich']],
 ['fire','Fire','gruthak','Gruthak, Kindler of Ruin','High Attack, little to protect it. Fire strikes before the enemy is ready and burns whatever remains.',['three-headed-dragon','soul-scorch-ifrit','fire-wall']],
 ['water','Water','kailo','Kailo, Nix Chieftain','Water knows more than you do. It draws, it denies, and it waits for the great beasts of the deep.',['demias-prince-of-the-south-sea','nix-lord','always-a-bigger-fish']],
 ['earth','Earth','durna','Durna, the Unbent Wall','Slow, armoured and patient. Earth breaks attacks on its Defense and draws strength from its Treasure Chest.',['rune-oath-dragon','goblin-warchief','buried-alive']],

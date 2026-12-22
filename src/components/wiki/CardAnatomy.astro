@@ -4,7 +4,7 @@ import { cards } from "../../lib/cards";
 const card = cards.find((c) => c.slug === "owl-griffin")!;
 const marks: [number, number][] = [[9, 6.5], [66, 6.5], [93, 16], [72, 53.6], [72, 58.6], [88, 66], [6, 95.5], [52, 99]];
 const stats = [
-  { key: "life", label: "Life", v: card.life, t: "at 0 it dies" },
+  { key: "life", label: "Life", v: card.life, t: "at 0 it perishes" },
   { key: "mana", label: "Mana", v: card.mana, t: "for its own Spells" },
   { key: "attack", label: "Attack", v: card.attack, t: "physical damage" },
   { key: "defense", label: "Defense", v: card.defense, t: "blocks physical" },

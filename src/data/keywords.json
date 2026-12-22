@@ -68,15 +68,15 @@
   "name": "Demise",
   "category": "trigger",
   "short": "Triggers when this card goes to the graveyard, from any cause.",
-  "body": "**Demise** triggers whenever this card reaches the graveyard, however it got there: destroyed by damage or an effect, sacrificed, a Duration running out, a Trap resolving. The destination is the test, not the cause. Demise goes on the Stack and can be answered.\n\n- It does **not** trigger if the card goes to the Void, back to a hand or deck, or into a Treasure Chest. None of those is a death.\n- A card saved by an \"instead\" effect never reaches the graveyard, so its Demise doesn't fire.\n- A Summon that dies under your opponent's control dies as theirs: its Demise belongs to them, even though the card goes to your graveyard.\n- A Demise that deals damage still does so after its Summon is gone.",
+  "body": "**Demise** triggers whenever this card reaches the graveyard, however it got there: destroyed by damage or an effect, sacrificed, a Duration running out, a Trap resolving. The destination is the test, not the cause. Demise goes on the Stack and can be answered.\n\n- It does **not** trigger if the card goes to the Void, back to a hand or deck, or into a Treasure Chest. In none of those cases has it perished.\n- A card saved by an \"instead\" effect never reaches the graveyard, so its Demise doesn't fire.\n- A Summon that perishes under your opponent's control perishes as theirs: its Demise belongs to them, even though the card goes to your graveyard.\n- A Demise that deals damage still does so after its Summon is gone.",
   "confidence": "high",
   "note": "",
   "rulings": [
-   "A Refraction Mimic copying a Summon copies its Demise too, and that Demise fires when the copy dies.",
+   "A Refraction Mimic copying a Summon copies its Demise too, and that Demise fires when the copy perishes.",
    "When a Summon is slain, the slayer's Dominate goes on the Stack above the slain Summon's Demise and resolves first.",
    "A Worker that is sacrificed or destroyed has perished, so its Demise fires; a Worker returned to hand has not.",
    "A Demise that only generates Energy, like Firebelly Salamander's, happens at once without the Stack.",
-   "A Summon taken until the end of turn dies as its taker's, Demise included. Only control that lends a Summon's actions without making it yours (Conversion Trap, Skyborne's swap) leaves its death to its owner.",
+   "A Summon taken until the end of turn perishes as its taker's, Demise included. Only control that lends a Summon's actions without making it yours (Conversion Trap, Skyborne's swap) lets it perish as its owner's.",
    "Ilsabet's Embrace puts its token on the destroyed Summon's field before that Summon's Demise resolves, so a Demise that spawns something on that field finds it taken."
   ]
  },
@@ -84,7 +84,7 @@
   "name": "Guardprotect",
   "category": "protection",
   "short": "While in your Guarded Zone, your Guardian can't be attacked, and damage or life loss aimed at your Guardian goes to this Summon.",
-  "body": "A Summon with **Guardprotect** in your Guarded Zone is a taunt: the enemy can't declare an attack on your Guardian and must attack the protector instead. It also takes everything else aimed at your Guardian: Spell damage, Shockwave, a Manifest's or Demise's damage, Curses, Traps, even your own drawbacks like \"your Guardian loses 1 life\".\n\n- Redirected damage meets the protector's Defense or Resistance; a life loss goes past them.\n- With several protectors, the one nearest death takes it (for Shockwave, the attacker chooses).\n- Damage beyond the protector's Life is lost. It never spills onto the Guardian.\n- A Life **cost** you pay is never redirected.\n- **Breach** attackers ignore the taunt.\n- It guards the Guardian, not your Buildings.\n- A Guardprotect Summon never has Grace.",
+  "body": "A Summon with **Guardprotect** in your Guarded Zone is a taunt: the enemy can't declare an attack on your Guardian and must attack the protector instead. It also takes everything else aimed at your Guardian: Spell damage, Shockwave, a Manifest's or Demise's damage, Curses, Traps, even your own drawbacks like \"your Guardian loses 1 life\".\n\n- Redirected damage meets the protector's Defense or Resistance; a life loss goes past them.\n- With several protectors, the one closest to perishing takes it (for Shockwave, the attacker chooses).\n- Damage beyond the protector's Life is lost. It never spills onto the Guardian.\n- A Life **cost** you pay is never redirected.\n- **Breach** attackers ignore the taunt.\n- It guards the Guardian, not your Buildings.\n- A Guardprotect Summon never has Grace.",
   "confidence": "high",
   "note": "",
   "rulings": [
@@ -157,7 +157,7 @@
    "Scorching Red Dragon's Dominate can hit a Summon, a Building or either Guardian, chosen as it fires.",
    "Will-Crusher Vampire's \"once per turn\" is counted per Vampire: its second kill in a turn raises nothing.",
    "Will-Crusher Vampire raises the slain Summon at the end of the turn of the kill, so a kill on a counterattack rises at the end of the opponent's turn.",
-   "If its controller has no free Guarded Zone field, or the card has left the graveyard by then, the Will-Crusher's slain Summon stays dead. A token leaves no card to raise."
+   "If its controller has no free Guarded Zone field, or the card has left the graveyard by then, the Will-Crusher's slain Summon stays where it is. A token leaves no card to raise."
   ]
  },
  {
@@ -609,7 +609,7 @@
   "name": "Wary",
   "category": "protection",
   "short": "This Summon can be attacked only once per turn.",
-  "body": "A Summon with **Wary** can only be attacked once per turn. The first attack declared against it lands normally; after that, no other attack can be declared on it for the rest of that turn. The limit resets at the start of every turn, yours and your opponent's.\n\n- If a Wary Summon has to die this turn, the one attack you get must be enough.\n- A **Battlelash** attack ignores Wary: it isn't stopped by it and doesn't use it up.\n- Some Summons are Wary only in a certain state, such as while anticipating.",
+  "body": "A Summon with **Wary** can only be attacked once per turn. The first attack declared against it lands normally; after that, no other attack can be declared on it for the rest of that turn. The limit resets at the start of every turn, yours and your opponent's.\n\n- If a Wary Summon has to perish this turn, the one attack you get must be enough.\n- A **Battlelash** attack ignores Wary: it isn't stopped by it and doesn't use it up.\n- Some Summons are Wary only in a certain state, such as while anticipating.",
   "confidence": "high",
   "note": "",
   "rulings": [
