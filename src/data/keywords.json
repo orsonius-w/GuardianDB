@@ -415,7 +415,7 @@
   "name": "Off Guard",
   "category": "combat",
   "short": "When this Summon attacks a deactivated Summon, it ignores all of that Summon's Defense and Resistance.",
-  "body": "**Off Guard** punishes a defender caught tapped. When a Summon with Off Guard attacks a deactivated Summon, its damage ignores all of the defender's Defense and Resistance and goes straight to Life.\n\n- It only applies when this Summon is the attacker, and only if the defender is deactivated at that moment.\n- It is the natural answer to an anticipating Earth Summon, whose doubled Defense means nothing to it.\n- A Summon that attacked, used a Full Action, or was frozen or deactivated by an effect is fair game.\n- Some Guardians and effects grant Off Guard until the end of turn.",
+  "body": "**Off Guard** punishes a defender that is deactivated. When a Summon with Off Guard attacks a deactivated Summon, its damage ignores all of the defender's Defense and Resistance and goes straight to Life.\n\n- It only applies when this Summon is the attacker, and only if the defender is deactivated at that moment.\n- It is the natural answer to an anticipating Earth Summon, whose doubled Defense means nothing to it.\n- A Summon that attacked, used a Full Action, or was frozen or deactivated by an effect is fair game.\n- Some Guardians and effects grant Off Guard until the end of turn.",
   "confidence": "high",
   "note": "",
   "rulings": []

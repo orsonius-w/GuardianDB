@@ -1,7 +1,7 @@
 ---
 // The five phases of a turn as a horizontal flow (wraps on small screens).
 const phases = [
-  { n: 1, name: "Active", text: "Untap, get actions back, Workers and Guardian make Energy." },
+  { n: 1, name: "Active", text: "Your cards reactivate and replenish. Your Guardian and some Workers generate Energy." },
   { n: 2, name: "Guardian", text: "Start-of-turn effects: regeneration, Poison." },
   { n: 3, name: "Draw", text: "Draw 1 card." },
   { n: 4, name: "Tactic", text: "Your main phase: play, move, attack.", main: true },
@@ -19,10 +19,10 @@ const phases = [
 </ol>
 
 <style>
-  .phases { list-style: none; padding: 0 !important; margin-block: 1.5rem !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.5rem; counter-reset: none; }
+  .phases { list-style: none; padding: 0 !important; margin-block: 1.5rem !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); gap: 0.5rem; counter-reset: none; }
   .phases li {
     position: relative; display: grid; gap: 0.3rem; align-content: start; margin: 0 !important;
-    padding: 0.9rem; border-radius: var(--radius-md);
+    padding: 0.75rem; border-radius: var(--radius-md);
     background: hsl(0 0 100 / 0.05); border: 1px solid hsl(0 0 100 / 0.1);
   }
   .phases li.main { border-color: var(--clr-accent); background: hsl(40 100% 60% / 0.1); }
