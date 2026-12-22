@@ -24,9 +24,9 @@ const IMG_BOX = { width: 500, height: 709 }; // portrait cards: 500px wide, land
 
 // Which CSV statuses are shown publicly. dungeon / created stay off the site.
 const PUBLIC_STATUS = new Set(["pool", "starter", "guardian"]);
-// Dungeon-only cards the CSV still lists under a public status (designer, 2026-11-16:
-// "they are dungeon only and once dungeon goes live we can post them"). Remove an id here to publish it.
-const HIDDEN_IDS = new Set(["salvian_the_half_lit", "ostian_token"]);
+// Dungeon-only tokens the CSV lists as "pool" but that have no card picture yet. Remove an id here to publish it.
+// (Salvian and Ostian's Recruit are public since the dungeon opened, 2026-12-22.)
+const HIDDEN_IDS = new Set(["coil_token", "serpent_trap", "ostian_archer_token", "ostian_shieldbearer_token", "ostian_spearman_token"]);
 
 // ---------- CSV ----------
 function parseCSV(text) {
@@ -124,6 +124,15 @@ function buildArtIndex() {
       const k = f.slice(0, -4);
       if (!idx.has(k)) idx.set(k, []);
       idx.get(k).push(d.name);
+    }
+  }
+  // the dungeon characters' cards sit one folder deeper: dungeon_cards/<character>/
+  const deep = path.join(base, "dungeon_cards");
+  if (fs.existsSync(deep)) for (const d of fs.readdirSync(deep, { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    for (const f of fs.readdirSync(path.join(deep, d.name))) {
+      const k = f.slice(0, -4);
+      if (f.endsWith(".png") && !idx.has(k)) idx.set(k, [path.join("dungeon_cards", d.name)]);
     }
   }
   return { base, idx };

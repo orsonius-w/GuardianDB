@@ -1,55 +1,43 @@
 {
- "version": "Alpha 0.3.210k",
- "build": 1066,
- "synced": "2026-11-29",
+ "version": "Alpha 0.3.254a",
+ "build": 1154,
+ "synced": "2026-12-22",
  "notes": [
   {
-   "build": 1066,
-   "date": "2026-11-30",
-   "version": "0.3.210k",
-   "body": "- **Solo Play: Continue** goes back to the opponents. If the match opened a level or revealed an opponent, that one is chosen and lit up for a moment; otherwise the same opponent stays chosen. (The \"Opponents\" button did the same and is gone; Rematch is unchanged.)\n- **Reconsider** discards a card after drawing two. Nobody was asked for it.\n- **Every card's paragraphs stand a little apart**, where the text box has the room; no text got smaller. The faces are drawn anew once, in the background.\n- **Larger text:** Forbidden Resonator, Curse of the Tinderbox.\n- **New pictures:** Sulfur Miner and Snow Glider (they also say \"[A]: Generate ...\" like the other Workers, and so does Dwarven Smith), Rampage Beast on the board, Heavy Armed Knight and Marching Spear Fighter on the board, Streak of Bad Luck.\n- **Avatars:** fifteen Base Set Guardians can be chosen."
+   "build": 1154,
+   "date": "2026-12-21",
+   "version": "0.3.254a",
+   "body": "- **Fixed: the dungeon could not be left.** On the page before the run, the back arrow and Escape opened the same page again. Both go to the start screen now."
   },
   {
-   "build": 1065,
-   "date": "2026-11-29",
-   "version": "0.3.210j",
-   "body": "**Achievements: 147 new ones, and they pay** (coins, Shards, Aether Dust - in the personal account only, until coins are for everybody).\n- **Element Mastery:** three goals for each element, in three steps, counted over all your games; a title for each element when all nine steps are done.\n- **Solo Play, Collection, Progress, Challenge:** opponents beaten, boosters opened, cards owned, Draft runs, Singleton and Pauper wins, Never Set Foot, Not One Step, Counterpunch, Fast Lane and more. Four new hidden ones.\n- Easy ones pay nothing; the others 10, 20, 30 or 50 coins, once, the moment they are unlocked. What a game unlocked is named with its coins; what you unlock in the shop or the Deck Builder is shown on the screen.\n- **Profile:** six groups; a goal in steps is one card, with what it pays.\n- The counters start with this build: games played before it count for the old achievements only.\n\n**Solo Play:** Gemel shows only the level there is."
+   "build": 1153,
+   "date": "2026-12-21",
+   "version": "0.3.254",
+   "body": "**The dungeon is open to everyone, as a test:** \"Dungeon: Tocaquatl (test)\" at the bottom right of the start screen. Salvian brings his own deck, so nothing has to be collected first. Rewards are counted but not paid into your account yet.\n\n- **One page after a fight.** The victory page shows everything the fight paid as pictures: Ducats, trinkets, Guardian gear with its text, cards. When there is no card to pick you go straight on to the paths; when there is one, the next page asks only for the card. Life gained is green, Life lost red, Exhaustion purple.\n- **The merchant is new**, from your mockup: the wares on a rail with their prices under them, a card shown large under the mouse, gear explained, SOLD stamped on what you bought, and each deal told under your Ducats. New: **one card is on sale** (25% off), and **Reroll** (15 Ducats, three times at each merchant) replaces everything not sold yet.\n- **The camp:** the Rest button is only as wide as Read the Stars.\n- **Sounds:** monkeys have their own; Ducats gained, Ducats spent and Rest are heard.\n- **Orb Weaver** now reads \"Assault - If the attacked Summon is on Silk, this Summon has Swiftstrike and its damage ignores Defense for this combat.\"\n- **Delver's Repair Kit:** the sentence about printed values is gone. It does the same.\n- **Lamplighter Captain** has a woman's voice.\n- **Fixed:** Summons that a room drops in (The Drop), spiders that hatch and new Egg Sacs got the Challenge's extra Life a moment late. They have it at once."
   },
   {
-   "build": 1064,
-   "date": "2026-11-29",
-   "version": "0.3.210i",
-   "body": "- **Solo Play: an opponent rests.** After five paid wins against it at one level it pays nothing there until you have won two paid matches against others. You can still fight it for practice. The opponent's page and the rewards screen say so.\n- **Solo Play: Gemel** appears when all nine opponents of the start are beaten at Clash.\n- The rewards screen no longer announces an opponent that has no deck yet."
+   "build": 1152,
+   "date": "2026-12-21",
+   "version": "0.3.253",
+   "body": "Cards and skills, from your plan of 2026-12-21. All numbers are placeholders.\n\n- **Nine, the Packframe** (5 Life, 1 Attack, 2 Defense): keeps her Manifest and gains \"While this Summon has an Equipment attached, it can't get ailments and hazards don't affect it.\" Silk doesn't stop her, Shallows don't slow her, Poison Spores, Caltrops and Fire Brands do nothing to her. Traps still do.\n- **Nine, the Quartermaster** (5 Life, 2 Attack, 2 Defense): as the Packframe, and \"While this Summon has an Equipment attached, it gets +1 Move.\" Her old ability, 1 Durability for your Equipment, is gone.\n- **Two skills for Provisions** in the Expedition tree (Survival, under Field Dressing, 2 points each). Learning one locks the other:\n  - *Hearty Provisions:* Provisions gives your Guardian 3 Life in place of 2.\n  - *Calming Provisions:* Provisions also sheds 1 Exhaustion.\n- **Lamplit Scout+** in Salvian's tree (Company, under Faithful Nine, 2 points): your two starting Lamplit Scouts have 3 Life, are Unfettered, and read \"Manifest - Destroy target set Trap, or remove a hazard from target field.\" With both on the board you choose. One hazard goes, so one layer of Caltrops; Ducats, a Sacred Well and a room's own marks aren't hazards to clear."
   },
   {
-   "build": 1063,
-   "date": "2026-11-29",
-   "version": "0.3.210h",
-   "body": "- **Last Coin** (a Treasure, 0: \"Draw a card from your deck.\") is in the Deck Builder. It is free for everyone and goes into a Treasure Chest in any number, like the basic Workers into a deck. Shift+click fills the chest with it.\n- **The Base Set Sealed Box** (the shop, 60 coins): a random Guardian, 22 Commons, 8 Uncommons, 2 Rares and 2 Treasures of its element and Neutral, and three boosters. The Guardian lies face down until you click it.\n- **Solo Play: nine opponents with all three levels** - Wystan, Varkath, Gruthak, Kailo, Durna, Corvane, Cuetla, Eirwen and Bramwyn - and Maelis' Bout. Eirwen and Bramwyn are the Ice and Nature opponents of the start (it was Kaldrun and Lethariel, who come after them). A hidden one has a deck too.\n- A saved deck named \"Gruthak_bot_easy\" is played by the easy rules too; only \"... bot easy\" was.\n- The match score's Spellcaster no longer counts a Treasure that is no Spell.\n- New portraits: Bramwyn, Durna, Eirwen, Gerrik, Ilyra, Ishaan, Oriel, Ottavio."
+   "build": 1151,
+   "date": "2026-12-21",
+   "version": "0.3.252",
+   "body": "Encounters and Banes, from your plan of 2026-12-21. Still the test version: nothing is paid into your account.\n\n- **Orb Weaver:** \"When this Summon attacks a Summon on Silk, it has Swiftstrike and its damage ignores Defense.\" On Challenge it hunts: it goes for a Summon on Silk whenever it can reach one. On Exploration it keeps to its corner as before.\n- **The Moth Hollow on Challenge:** two Orb Weavers, one new web field each enemy turn beside your Summons, and a harder Moth Dust: your maximum hand size is 1 lower while you hold it, and it can't be discarded.\n- **The Hive**, on both difficulties: no Giant Centipede, one Hornet, and the Orchid Mantis sleeps until enemy turn 3. Five Honeycombs; the Matriarch spawns two Hive Soldiers a turn (never past five other Insects), and a soldier stays on its comb unless one of your Summons is in reach or you have none. Take Wing is replaced by **March of the Hive**: every Honeycomb moves one field toward you.\n- **Every Challenge run has a random Bane**, shown when you choose your Boon, in the header, and on the room's tile when it acts in the fight:\n  - *Loose Tiles:* each fight starts with an enemy Trap on a random middle field, 2 direct damage.\n  - *Lean Purses:* fights and events pay 25% fewer Ducats.\n  - *Hardened Foes:* +1 max Life for enemy Summons in elite rooms, +2 Life for enemy Guardians.\n  - *Elite Territory:* about one more elite a floor, in place of a skirmish.\n  - *Wounded:* your Guardian has 2 less max Life.\n  - *Attrition:* your Guardian loses 1 Life every 4th round.\n  - *Avenging Swarm:* when a non-token enemy Summon perishes, the others get +1A/+1M and +1 max Life until the end of their next turn.\n  - *Cramped Pack:* your maximum hand size is 2 lower.\n  - *Restless Nights:* Rest regenerates 1 less Life.\n  - *Alert Sentries:* one random enemy Summon starts each fight with +1A.\n  - *Thin Pickings:* chests appear half as often."
   },
   {
-   "build": 1062,
-   "date": "2026-11-29",
-   "version": "0.3.210g",
-   "body": "**Solo Play:** a card won at Clash is a Common or an Uncommon, at Ordeal a Rare or a Treasure. Five wins at Ordeal against a Guardian give you that Guardian."
+   "build": 1150,
+   "date": "2026-12-21",
+   "version": "0.3.251",
+   "body": "Your mockups and the screen notes of 2026-12-21. Still the test version: nothing is paid into your account.\n\n- **One button, four metals:** amber for the main action of a page, iron for the other answer, jade for what gives you something, blood for what costs you something for good. On every Tocaquatl page.\n- **The end of a run** is your new page: the portrait (grey when the run was lost), the fights in rounds, what you take home with both bars, \"Rewards and skills\" and \"New run\". Click the number of cards to see the deck once more.\n- **Refund and Abandon** ask over the full screen, with the points you get back. Escape keeps everything as it is.\n- **Event pages** show the whole scene with the choices side by side at the bottom and what each one does under it. A choice that starts a fight says so and **starts it at once**; so does a die that wakes the Naga.\n- **A won fight** ends on a victory page: what happened, the Ducats, the trinket. Click anywhere to go on. A page that would only say the same again is skipped.\n- **The room's rule** is a tile in the enemy's Permanents, with the turn on it (3/5). Point at it for the rule, the goal, the turn and what comes next. The Gilded Monkey has the same clock and says when it runs.\n- **Sleeping monsters** wear a band across the card: \"Wakes in 2\", \"Wakes in 1\", \"Wakes now\".\n- **The Closing Web** (its name now, everywhere): the far row glows softly on the ground, and stone grinds when the walls close.\n- **The enemy's name** in a dungeon fight is the room's, with its picture.\n- **Fixed:** leaving a match while the game asked which cards to discard could freeze it."
   },
   {
-   "build": 1061,
-   "date": "2026-11-29",
-   "version": "0.3.210f",
-   "body": "**Solo Play: the opponents** - in the personal account, and on the designer's machine without rewards.\n- The twenty Base Set Guardians as opponents, one of each element at the start. An element's other one comes with five wins against the first, or when you beat it at Clash. Unknown ones are a \"?\". An opponent appears once it has a deck: Wystan and Maelis so far.\n- Three difficulties: Bout, Clash, Ordeal. Three match wins open the next.\n- **Bout** pays 1 coin a win. **Clash** and **Ordeal** pay in a Best of 3: the match score opens a reward every 10 points - a coin, a Shard or a card (Ordeal: doubled). The first win at a level pays 5 / 8 / 12 coins. A loss pays nothing.\n- The rewards are paid the moment the match is won, and shown on their own screen.\n- You fight with a deck of your own (Standard, every card owned). Bot Play is now \"Free match\" on this screen."
-  },
-  {
-   "build": 1060,
-   "date": "2026-11-29",
-   "version": "0.3.210e",
-   "body": "**Boosters:** the special slot is a foil in 20% of the packs (it was 25%)."
-  },
-  {
-   "build": 1059,
-   "date": "2026-11-29",
-   "version": "0.3.210d",
-   "body": "**The shop and the booster opening** - in the personal account only, until coins can be earned.\n- **The shop** (home screen): Renard, the Base Set booster (10 coins) and the nine starter decks (40 coins, one of each). A deck bought is in your collection and in your deck list.\n- **Boosters:** 11 Commons, 3 Uncommons, a special slot (a Common, or a quarter of the time a foil of any card) and a Rare, which a Treasure or a Guardian can replace. Five covers.\n- **Opening:** click the pack, sixteen cards are dealt, the Rare stays face down until you click it. \"Open all\" shows the rest at once. Right-click shows a card large. The cards are yours from the moment you pay, so closing the game in the middle loses nothing."
+   "build": 1149,
+   "date": "2026-12-21",
+   "version": "0.3.250",
+   "body": "Your test notes for Tocaquatl, first part. Still the test version: nothing is paid into your account.\n\n- **Fixed: Read the Stars** could not be clicked. Click a card, then the form you want.\n- **Fixed: the Treasure Chest** is shuffled at the start of every fight, so Salvian's Dynamo is not always the first card.\n- **Challenge floors have 15 steps** (were 20): merchants at steps 5 and 10, camps at step 8 and before the boss. Exploration keeps 13.\n- **Cards after a fight are rarer, and one at a time:** a skirmish or an ambush brings a card 40% of the time on floor 1 and 25% on floor 2, an elite always. It is one card: take it, or leave it for 8 Ducats. Wider Choice and the Boon Collector each add one card to choose from.\n- **The Honey Tree** has a real choice: the honey (+4 Life, +1 Exhaustion), smoke them out with a Smoke Pot (+4 Life, no sting), or cut out the comb (20 Ducats, +1 Exhaustion).\n- **Temple Python:** Attack 3, Defense 1, and \"Onslaught - The attacked Summon is immobilized as long as it is adjacent to this Summon.\" A Naga Mesmerist fights beside it, and its Spells are Constrict twice, Swallow twice, Coil Up and Shed the Skin.\n- **Tlalcoatl thrashes with its tail:** in each of its Guardian Phases in which the Coil doesn't shift, each tail deals 2 damage to each other Summon beside it. Cut the body and every piece has a tail. The fields it reaches are marked the turn before. A Coil that perishes costs it 1 Life (was 2); its Life is 15 (was 12)."
   }
  ]
 }
