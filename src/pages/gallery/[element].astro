@@ -13,34 +13,31 @@ const list = cards.filter((c) => c.elements.includes(el.name));
 ---
 
 <Layout title={`${el.name} Cards | Guardian`} description={`All ${el.name} cards of the Guardian card game.`}>
-  <Pagesection size="md">
-    <p class="crumbs"><a href="/gallery/">Gallery</a> / {el.name}</p>
-    <h1>{el.name} Cards</h1>
-    <nav class="element-switch" aria-label="Elements">
-      {ELEMENTS.map((e) => (
-        <a href={`/gallery/${e.slug}/`} class={`badge ${e.cls}`} aria-current={e.slug === el.slug ? "page" : undefined}>{e.name}</a>
-      ))}
-    </nav>
-  </Pagesection>
+  <div class="banner">
+    <img src={`/images/home/${el.slug === "neutral" ? "hero" : `bg_${el.slug}`}.webp`} alt="" />
+    <div class="base-layout"><div>
+      <p class="crumbs"><a href="/gallery/">Gallery</a></p>
+      <h1>{el.name}</h1>
+      <nav class="element-switch" aria-label="Elements">
+        {ELEMENTS.map((e) => (
+          <a href={`/gallery/${e.slug}/`} title={e.name} aria-label={e.name} aria-current={e.slug === el.slug ? "page" : undefined}><img src={`/images/elements/${e.slug}.webp`} alt="" width="44" height="44" /></a>
+        ))}
+      </nav>
+    </div></div>
+  </div>
   <Pagesection size="base">
     <CardGallery cards={list} />
   </Pagesection>
 </Layout>
 
 <style>
-  .crumbs { color: var(--clr-neutral-300); }
-  .element-switch {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-
-    .badge {
-      padding: 0.35rem 0.8rem;
-      font-size: var(--fs-sm);
-      border-radius: var(--radius-full);
-      text-decoration: none;
-      opacity: 0.65;
-    }
-    .badge[aria-current="page"], .badge:hover { opacity: 1; }
-  }
+  .banner { position: relative; min-height: 22rem; display: grid; align-items: end; overflow: hidden; }
+  .banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; -webkit-mask: linear-gradient(#000 45%, #0000); mask: linear-gradient(#000 45%, #0000); }
+  .banner .base-layout { position: relative; padding-block: 6rem 0.5rem; }
+  h1 { margin-block-end: 0.3em; }
+  .crumbs { margin: 0; text-shadow: 0 0 6px #000; }
+  .element-switch { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .element-switch a { padding: 3px; border-radius: 50%; opacity: 0.7; box-shadow: 0 0 0 2px #6d5530; background: #0b0908; transition: opacity 0.2s; }
+  .element-switch a:hover, .element-switch a[aria-current="page"] { opacity: 1; box-shadow: 0 0 0 2px #e2bd74, 0 0 18px 3px #e9a94a80; }
+  .element-switch img { width: 2.6rem; height: 2.6rem; }
 </style>

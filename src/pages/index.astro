@@ -1,620 +1,89 @@
 ---
+// Home page. The playable turn, the Guardian selection, the dungeon rooms and Renard's boosters are drawn by public/js/home.js.
 import Layout from "../layout/layout.astro";
-import Embers from "../components/home/Embers.astro";
-import TiltCards from "../components/home/TiltCards.astro";
-import { cards, ELEMENTS } from "../lib/cards";
-import { decks } from "../lib/decks";
-import { newsPosts, formatDate } from "../lib/news";
-import client from "../data/client.json";
+import { newsPosts } from "../lib/news";
 import { SITE_LINKS } from "../data/site";
-import { parseTextToHTML } from "../js/parseTextToHtml";
 
-const pub = cards.filter((c) => !c.token);
-const total = pub.length;
-const guardianCount = pub.filter((c) => c.type === "Guardian").length;
-const latest = (await newsPosts()).slice(0, 3);
-const note = client.notes?.[0];
-const firstLine = (note?.body ?? "").split("\n").find((l) => l.trim().startsWith("-"))?.replace(/^-\s*/, "").replace(/\*\*/g, "") ?? "";
-const ticker = firstLine.length > 110 ? firstLine.slice(0, 107).replace(/\s+\S*$/, "") + "…" : firstLine;
-
-// Three fanned cards in the hero: strong rare Summons with art, varied by build.
-const rares = pub.filter((c) => c.image && c.type === "Summon" && c.rarity === "Special Rare");
-const pick = (arr: any[], n: number, seed: number) => Array.from({ length: n }, (_, i) => arr[(seed * 7 + Math.floor(((i + 0.5) * arr.length) / n)) % arr.length]).filter(Boolean);
-const fan = pick(rares, 3, client.build);
-
-// Element tiles: each element's Guardian art (the first starter deck's Guardian of that element).
-const deckGuardians = decks.filter((d) => d.guardian?.image);
-const tiles = ELEMENTS.filter((e) => e.name !== "Neutral").map((e) => {
-  const d = deckGuardians.find((x) => x.guardian!.elements[0] === e.name);
-  const g = d?.guardian ?? pub.find((c) => c.type === "Guardian" && c.image && c.elements[0] === e.name);
-  const count = pub.filter((c) => c.elements.includes(e.name)).length;
-  return { ...e, guardian: g, count };
-});
-
-// Guardian spotlight: rotates with each client build.
-const spot = deckGuardians[client.build % deckGuardians.length];
-const spotAbilities = (spot?.guardian?.text ?? "").split("\n").filter(Boolean).map((l) => {
-  const m = l.match(/^([^:]{2,30}):\s*(.*)$/);
-  return m ? { label: m[1], text: m[2] } : { label: "", text: l };
-});
-
-const modes = [
-  { name: "Online match", text: "Challenge a friend one on one over the internet: one of you hosts, the other joins." },
-  { name: "Versus computer", text: "Practise against an AI opponent that plays every card. Play a single game or a best of three with your sideboard." },
-  { name: "Story campaign", text: "Hand-built battles with story scenes in between, played across a world map. New chapters are being written." },
-  { name: "Draft", text: "Pick your deck card by card from element groups, then fight drafted opponents until six wins or three losses." },
-  { name: "Tournament", text: "Sixteen decks, Swiss rounds or a knockout bracket. Enter with your own deck, or sit back and watch the computer play it out." },
-  { name: "Hot-seat", text: "Two players, one screen. Pass the mouse at the end of each turn, one game or best of three." },
-];
-const features = [
-  { name: "On the battlefield", img: "/images/client/gameplay.webp", text: "Every match is fought on a 28-field grid. Your Summons march, flank and hold the line while your hand, Energy and Treasure Chest sit beside the board." },
-  { name: "Deck builder", img: "/images/client/deck-builder.webp", text: "Scroll the whole card pool, filter by element, cost, type and rarity, check your deck against Standard, Singleton or Pauper, and draw a sample hand before you play." },
-  { name: "Story campaign", img: "/images/client/2-story.webp", text: "Meet the people of the world between battles, with full-art story scenes." },
-  { name: "World map", img: "/images/client/1-campaign-map.webp", text: "Travel from region to region as the campaign unfolds." },
-  { name: "Claim the win", img: "/images/client/victory.webp", text: "Bring the enemy Guardian down, then go again: rematch, new match or back to the menu." },
-  { name: "Home screen", img: "/images/client/home.webp", text: "Every mode one click away, the next chapter of your story, the achievement you're closest to and what's new in this version." },
-  { name: "Your profile", img: "/images/client/profile.webp", text: "Your record, win streaks, wins by Guardian element, games by mode and the cards you cast most, plus each deck's record and your last 50 games." },
-  { name: "Achievements", img: "/images/client/achievements.webp", text: "40 achievements in four groups, from your first win to ten hidden ones. Some give you a title to wear." },
-]
-const soon = [
-  { name: "Dungeon", text: "a rogue-like run: carry your Guardian and deck from fight to fight and earn upgrades along the way." },
-  { name: "Challenges", text: "puzzle boards with a set position, a goal and a turn limit." },
-  { name: "AI difficulty", text: "an easier and a tougher computer opponent." },
-];
-const heroes = [1, 2, 3, 4].map((i) => `/images/hero/hero-${i}.webp`);
+const posts = await newsPosts();
+const latest = posts.slice(0, 4);
+const dungeon = posts.find((p) => p.id === "2026-12-dungeon-open"); // links the dungeon section once that post is out
 ---
 
-<Layout title="Guardian — the tactical card game">
-  <section class="hero">
-    <div class="hero-art" aria-hidden="true">
-      {heroes.map((src, i) => <img src={src} alt="" class:list={["slide", { on: i === 0 }]} fetchpriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
-    </div>
-    <div class="hero-shade"></div>
-    <Embers />
-    <div class="base-layout"><div class="hero-content">
-      <div class="hero-copy">
-        <a href="/play/#patch-notes" class="version-badge"><span class="pulse"></span>{client.version} · playable now</a>
-        <h1><img src="/images/brand/logo.webp" alt="Guardian" width="900" height="180" class="hero-logo" /></h1>
-        <p class="hero-tag">Tactical grid combat meets collectible cards. Command a Guardian, summon an army and win the battle on the board as much as in your hand.</p>
-        <div class="hero-actions">
-          <a href={SITE_LINKS.itch} class="btn-game primary" target="_blank" rel="noopener">
-            <span>Play free on itch.io</span>
-          </a>
-          <a href="/learn/" class="btn-game">Learn to play</a>
-        </div>
-      </div>
-      <div class="fan" aria-label="Featured cards">
-        {fan.map((c, i) => (
-          <a href={`/cards/${c.slug}/`} class={`fan-card f${i}`} title={c.name}>
-            <div class="tilt"><img src={c.image} alt={c.name} width={c.imageWidth} height={c.imageHeight} decoding="async" /></div>
-          </a>
-        ))}
-      </div>
-    </div></div>
-    <div class="hero-dots" role="group" aria-label="Background art">
-      {heroes.map((_, i) => <button type="button" aria-label={`Show artwork ${i + 1}`} class:list={{ on: i === 0 }} data-i={i}></button>)}
-    </div>
-  </section>
+<Layout title="Guardian: the tactical card game" description="Guardian is a collectible card game fought on a battlefield: grid tactics, nine elements, free to play on PC.">
+<section class="hero"><img class="bg" src="/images/home/hero.webp" alt=""><div class="fl1"></div><div class="smk"></div><img class="kn" src="/images/home/g_varkath.webp" alt="Varkath, the Oathbroken"><div class="smk" style="height:44%;opacity:.8;animation-duration:55s;animation-direction:reverse"></div><div class="sh1"></div><div class="tx"><h1>A card game fought on a battlefield</h1><p>Collectible cards and grid tactics in one game. Free to play on PC.</p><div class="go"><a class="btn" href={SITE_LINKS.itch}>Play for free</a><a class="btn i" href="/learn/">Learn to play</a></div></div><div class="ed"></div></section>
 
-  {ticker && (
-    <a href="/play/#patch-notes" class="ticker">
-      <span class="ticker-tag">Build {client.build}</span>
-      <span class="ticker-text">{ticker}</span>
-      <span class="ticker-more">Patch notes →</span>
-    </a>
-  )}
+<section class="turn" id="learn"><img class="war" src="/images/home/war.webp" alt=""><div class="wrap"><h2>Wystan has 3 Life left</h2><p>It is your turn. Move your Summons, choose your attacks, and end it.</p></div>
+<div class="sw"><div id="st"><img id="wy" src="/images/home/g_wystan.webp" alt="Wystan, Banner-Captain, the enemy Guardian"><img class="gr" src="/images/home/ground.webp" alt=""><svg class="b" viewBox="0 0 980 880"></svg><button class="or" id="wl" aria-label="Wystan's Life" style="background-image:url(/images/home/o_life.webp)">3</button></div></div><div id="say" role="status"></div></section>
+<div class="rail"><img src="/images/home/i_profile.webp" alt=""></div>
 
-  <nav class="jump" aria-label="On this page">
-    <div class="jump-inner">
-      <a href="#what">What is Guardian?</a>
-      <a href="#how">How it works</a>
-      <a href="#elements">Elements</a>
-      <a href="#modes">Game modes</a>
-      <a href="#features">Features</a>
-      <a href="#play" class="jump-play">Play free</a>
-    </div>
-  </nav>
+<section class="cg" id="guardians"><div class="bgs"></div><div class="wrap"><h2>Choose your Guardian</h2></div><div class="wrap cb"></div><div class="pk" role="group" aria-label="Elements"></div><p class="all"><a class="btn i" href="/gallery/">All cards</a></p></section>
+<div class="rail"><img src="/images/home/i_battle.webp" alt=""></div>
 
-  <section class="band base-layout" id="what">
-    <div class="what">
-      <header class="band-head">
-        <span class="kicker">What is Guardian?</span>
-        <h2>A card game played on a battlefield</h2>
-        <p>Guardian is a collectible card game with the board of a tactics RPG. Your cards are an army: they walk, flank, hold ground and strike from range, so where you put a card matters as much as what it does. In development since 2010, as a paper game first and now as a digital client.</p>
-      </header>
-      <div class="counters">
-        <div><strong data-count={total}>{total}</strong><span>cards</span></div>
-        <div><strong data-count={guardianCount}>{guardianCount}</strong><span>Guardians</span></div>
-        <div><strong data-count="9">9</strong><span>elements</span></div>
-        <div><strong data-count={decks.length}>{decks.length}</strong><span>starter decks</span></div>
-      </div>
-    </div>
-    <div class="pillars">
-      <div class="pillar">
-        <span class="pillar-n">I</span>
-        <h3>Position is power</h3>
-        <p>Summons enter beside your Guardian and fight their way across a 28-field grid. Flanks, fast lanes and zones decide as much as the cards you draw.</p>
-        <a href="/wiki/board/">The board →</a>
-      </div>
-      <div class="pillar">
-        <span class="pillar-n">II</span>
-        <h3>Strike first</h3>
-        <p>The attacker hits first, and only a survivor strikes back. Who attacks, from where and in which order is the game.</p>
-        <a href="/wiki/combat/">Combat →</a>
-      </div>
-      <div class="pillar">
-        <span class="pillar-n">III</span>
-        <h3>Your Treasure Chest</h3>
-        <p>Five powerful cards set aside before the game. Buy into them as the battle unfolds, at the price of a smaller Energy store.</p>
-        <a href="/wiki/treasure-chest/">Treasures →</a>
-      </div>
-    </div>
-    <aside class="newbie">
-      <div>
-        <h3>New to Guardian?</h3>
-        <p>The four-step guide walks you through the board, a turn and your first attack. No rulebook needed.</p>
-      </div>
-      <div class="newbie-actions">
-        <a href="/learn/" class="btn-game primary">Start the guide</a>
-        {SITE_LINKS.discord && <a href={SITE_LINKS.discord} class="btn-game" target="_blank" rel="noopener">Ask on Discord</a>}
-      </div>
-    </aside>
-  </section>
+<section class="dg" id="dungeon"><div class="wrap"><img class="sal" src="/images/home/salvian.webp" alt="Salvian, the Half-Lit"><h2>Tocaquatl</h2><p class="st">The first dungeon. Open now as a test.</p><p class="in">A temple lies under the jungle, and few who went looking for it came back. Lead Salvian from room to room. Wounds stay with him, his deck changes on the way, and what he learns he keeps, even when he falls.</p></div><div class="rooms" tabindex="0" aria-label="Rooms of the dungeon"></div><div class="wrap"><a class="btn" href={dungeon ? `/news/${dungeon.id}/` : "/play/"}>{dungeon ? "Read more" : "Play the test"}</a></div></section>
+<div class="rail"><img src="/images/home/i_deck-builder.webp" alt=""></div>
 
-  <section class="band base-layout" id="how">
-    <header class="band-head">
-      <span class="kicker">How does it work?</span>
-      <h2>Three steps to a match</h2>
-    </header>
-    <ol class="steps">
-      <li>
-        <span class="step-n">1</span>
-        <h3>Pick a Guardian</h3>
-        <p>Your Guardian is your commander and your life total: 15 Life. Pick one of {decks.length} starter decks or build your own around it, with five Treasures in your chest.</p>
-        <a href="/decks/">Starter decks →</a>
-      </li>
-      <li>
-        <span class="step-n">2</span>
-        <h3>Take the field</h3>
-        <p>Workers make Energy, Energy pays for cards. Summon units, march them forward, cast Spells and set Traps where your opponent will step.</p>
-        <a href="/wiki/turn-structure/">A turn →</a>
-      </li>
-      <li>
-        <span class="step-n">3</span>
-        <h3>Bring the Guardian down</h3>
-        <p>Break through and reduce the enemy Guardian to 0 Life, or outlast them until they have to draw from an empty deck.</p>
-        <a href="/wiki/combat/">Combat →</a>
-      </li>
-    </ol>
-  </section>
+<section class="sh" id="shop"><div class="wrap"><button class="fox" aria-label="Talk to Renard"><img src="/images/home/renard.webp" alt="Renard the Trader"></button><div class="r"><h2>Renard's wares</h2><p class="st">Coming with Alpha 0.4.0</p><p id="ln" role="status"></p><p>Build your collection from boosters and starter decks. Coins are earned by playing. Nothing costs real money.</p><div class="pks"></div><p id="pn" style="margin:16px 0 0"></p></div></div></section>
+<div class="rail"><img src="/images/home/i_overview.webp" alt=""></div>
 
-  <section class="band base-layout" id="elements">
-    <header class="band-head">
-      <span class="kicker">Nine elements</span>
-      <h2>Choose your element</h2>
-      <p>Each element has its own Guardians, creatures and way to win. Mix two, or go all in on one.</p>
-    </header>
-    <div class="tiles">
-      {tiles.map((t) => (
-        <a href={`/gallery/${t.slug}/`} class={`tile el-${t.slug}`}>
-          {t.guardian?.image ? <img src={t.guardian.image} alt="" loading="lazy" decoding="async" /> : <div class="tile-empty"></div>}
-          <span class="tile-icon"><img src={`/images/elements/${t.slug}.webp`} alt="" width="40" height="40" loading="lazy" /></span>
-          <span class="tile-name">{t.name}</span>
-          <span class="tile-count">{t.count ? `${t.count} cards` : "coming soon"}</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  {spot?.guardian && (
-    <section class="band base-layout"><div class="spotlight">
-      <div class="spot-card"><div class="tilt"><img src={spot.guardian.image} alt={spot.guardian.name} width={spot.guardian.imageWidth} height={spot.guardian.imageHeight} loading="lazy" /></div></div>
-      <div class="spot-copy">
-        <span class="kicker">Guardian spotlight</span>
-        <h2>{spot.guardian.name}</h2>
-        <p class="spot-meta"><span class={`badge ${spot.mainElement.cls}`}>{spot.mainElement.name}</span> {spot.guardian.life} Life</p>
-        <dl class="spot-abilities">
-          {spotAbilities.map((a) => (<div>{a.label && <dt>{a.label}</dt>}<dd set:html={parseTextToHTML(a.text)} /></div>))}
-        </dl>
-        <div class="hero-actions">
-          <a href={`/decks/${spot.slug}/`} class="btn-game primary">Deck: {spot.name}</a>
-          <a href={`/cards/${spot.guardian.slug}/`} class="btn-game">Card details</a>
-        </div>
-      </div>
-    </div></section>
-  )}
-
-  <section class="band base-layout" id="modes">
-    <header class="band-head">
-      <span class="kicker">Game modes</span>
-      <h2>Ways to play</h2>
-      <p>Everything below is in the current alpha.</p>
-    </header>
-    <div class="modes">
-      {modes.map((m) => (
-        <div class="mode">
-          <h3>{m.name}</h3>
-          <p>{m.text}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="band base-layout" id="features">
-    <header class="band-head">
-      <span class="kicker">Features</span>
-      <h2>What's in the client</h2>
-    </header>
-    <div class="features">
-      {features.map((f) => (
-        <figure class="feature">
-          <div class="feature-img"><img src={f.img} alt="" width="1600" height="900" loading="lazy" decoding="async" /></div>
-          <figcaption><h3>{f.name}</h3><p>{f.text}</p></figcaption>
-        </figure>
-      ))}
-    </div>
-    <div class="soon">
-      <h3>Coming soon</h3>
-      <ul>
-        {soon.map((x) => <li><strong>{x.name}</strong> <span>{x.text}</span></li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="cta" id="play">
-    <img src="/images/client/gameplay.webp" alt="" class="cta-bg" decoding="async" />
-    <div class="base-layout"><div class="cta-inner">
-      <div class="laptop">
-        <img src="/images/client/gameplay-action.webp" data-anim="/animated/guardian_gameplay.webp" alt="A match in the Guardian client" class="laptop-screen" width="1600" height="900" decoding="async" />
-        <img src="/images/laptop.png" alt="" class="laptop-frame" width="1200" height="692" decoding="async" />
-      </div>
-      <div class="cta-copy">
-        <h2>Play Guardian on your PC</h2>
-        <p>The alpha is free on itch.io for Windows. Play the campaign, draft, take on the computer or challenge a friend online. Every card is unlocked.</p>
-        <a href={SITE_LINKS.itch} class="btn-cta" target="_blank" rel="noopener">
-          <span class="btn-cta-label">Download the alpha</span>
-          <small>{client.version}</small>
-        </a>
-        {SITE_LINKS.discord && (
-          <p class="cta-discord">Find opponents, share decks and follow development on <a href={SITE_LINKS.discord} target="_blank" rel="noopener">our Discord</a>.</p>
-        )}
-      </div>
-    </div></div>
-  </section>
-
-  {latest.length > 0 && (
-    <section class="band base-layout">
-      <header class="band-head news-head">
-        <h2>Latest news</h2>
-        <a href="/news/">All news →</a>
-      </header>
-      <div class="news">
-        {latest.map((p) => (
-          <a href={`/news/${p.id}/`} class="news-card">
-            <div class="news-img"><img src={p.data.image ?? "/images/hero/hero-1.webp"} alt="" loading="lazy" decoding="async" /><span class="news-tag">{p.data.category}</span></div>
-            <div class="news-body">
-              <small>{formatDate(p.data.date)}</small>
-              <strong>{p.data.title}</strong>
-              <span>{p.data.description}</span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
-  <TiltCards />
+<section class="nw" id="news"><div class="wrap"><h2>News</h2><div class="ng">{latest.map((p, i) => (
+      <a href={`/news/${p.id}/`} class:list={{ ld: i === 0 }}>
+        <span class="fr"><img src={p.data.image ?? "/images/hero/hero-1.webp"} alt="" loading="lazy" decoding="async" /></span>
+        <div><h3>{p.data.title}</h3><p>{p.data.description}</p></div>
+      </a>
+    ))}</div></div></section>
+<section class="end" id="play"><img src="/images/home/queen.webp" alt=""><div class="tx"><h2>She is waiting</h2><p>The alpha is free on itch.io.</p><div class="go"><a class="btn" href={SITE_LINKS.itch}>Play for free</a><a class="btn i" href={SITE_LINKS.discord}>Join the Discord</a></div></div></section>
 </Layout>
+<script is:inline src="/js/home.js"></script>
 
-<script>
-  // Laptop: swap the still for the gameplay clip once it scrolls near (3 MB, so not on page load; never with reduced motion)
-  const laptopShot = document.querySelector<HTMLImageElement>(".laptop-screen[data-anim]");
-  if (laptopShot && !matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      const clip = new Image();
-      clip.onload = () => { laptopShot.src = clip.src; };
-      clip.src = laptopShot.dataset.anim!;
-    }, { rootMargin: "400px" });
-    io.observe(laptopShot);
-  }
+<style is:global>
+main button{background-color:transparent;border:0;color:inherit;cursor:pointer}main :is(h1,h2,h3){margin:0}
+.hero,.turn,.cg,.dg,.sh,.nw,.end{padding-block:0}
+.hero{position:relative;height:calc(100vh - 76px);min-height:640px;max-height:980px;overflow:hidden;background:#07080a}
+.hero>*{position:absolute}.hero .bg{inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;object-position:50% 20%;filter:brightness(.95)}
+.fl1{inset:0;background:radial-gradient(60% 50% at 60% 8%,#cfe4ffb0,#cfe4ff00 70%);mix-blend-mode:screen;opacity:0;animation:bolt 11s infinite}@keyframes bolt{0%,91%,93.4%,96%,100%{opacity:0}92%{opacity:.75}93%{opacity:.15}94%{opacity:.55}}
+.smk{left:0;right:0;height:62%;bottom:0;background:url(/images/home/smoke.webp) 0 100%/1800px 100% repeat-x;animation:dr 90s linear infinite}@keyframes dr{to{background-position-x:1800px}}
+.hero .kn{left:50%;bottom:-16%;height:113%;width:auto;max-width:none;translate:-50% 0;filter:brightness(1.12) contrast(1.04) drop-shadow(0 0 34px #a9c6e833);-webkit-mask:linear-gradient(#0000,#000 3%,#000 52%,#0000 84%);mask:linear-gradient(#0000,#000 3%,#000 52%,#0000 84%)}
+.hero .sh1{inset:auto 0 0;height:66%;background:linear-gradient(#0000,#070707e0 62%,#070707)}
+.hero .ed,.edge{left:0;right:0;bottom:-1px;height:90px;background:#0b0a0a url(/images/home/stone.webp) 50% 0/1024px;-webkit-mask:url(/images/home/edge.webp) 50% 0/1800px 100% repeat-x;mask:url(/images/home/edge.webp) 50% 0/1800px 100% repeat-x}
+.hero .tx{left:20px;right:20px;bottom:104px;text-align:center}.hero h1{font-size:clamp(38px,5.4vw,76px)}.hero .tx p{font-size:24px;color:#ddd3bf;margin:12px auto 24px;max-width:32em;text-shadow:0 1px 4px #000,0 0 14px #000}.go{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center}
+/* playable turn */
+.turn{position:relative;overflow:hidden;padding:84px 0 0;text-align:center;background:#090707}.turn .war{position:absolute;left:50%;top:0;width:max(100%,1700px);max-width:none;translate:-50% 0;-webkit-mask:linear-gradient(#0000,#000 22%,#000 66%,#0000);mask:linear-gradient(#0000,#000 22%,#000 66%,#0000);filter:brightness(.72)}
+.turn .wrap{position:relative}.turn h2+p{margin:10px auto 0;max-width:34em;text-shadow:0 0 8px #000,0 0 14px #000}
+.sw{position:relative;height:calc(880px*var(--k,1));margin-top:14px;text-align:left}#st{position:absolute;left:50%;top:0;width:980px;height:880px;transform-origin:0 0;transform:scale(var(--k,1)) translateX(-50%)}
+#st>.gr{position:absolute;left:-1700px;top:330px;width:3600px;max-width:none;height:720px;z-index:1;pointer-events:none}
+#wy{position:absolute;z-index:0;left:200px;top:20px;width:590px;max-width:none;filter:brightness(.78) contrast(1.08) saturate(.85) drop-shadow(0 0 26px #e2582a55);-webkit-mask:linear-gradient(#000 74%,#0000 93%);mask:linear-gradient(#000 74%,#0000 93%);transition:transform .5s,filter .6s}
+#wy.hit{transform:translateY(12px);filter:brightness(1.7)}#wy.dead{transform:translateY(90px);filter:grayscale(1) brightness(.28)}
+#st svg.b{position:absolute;inset:0;z-index:2;overflow:visible}
+polygon{fill:#0003;stroke:#b8a27a;stroke-opacity:.42;stroke-width:1.4;transition:fill .2s}polygon.a{fill:#2f78c840;stroke:#7fb8ef;stroke-opacity:.9}polygon.f{fill:#c23a243d;stroke:#ef7c5e;stroke-opacity:.8}polygon.m{fill:#e9d09a4d;stroke:#ffe2a0;stroke-opacity:1;stroke-width:2.4;cursor:pointer}polygon.m:hover{fill:#ffe2a08c}polygon.t{fill:#ff5a1f66;stroke:#ffb27c;stroke-opacity:1;stroke-width:2.6;cursor:pointer}
+.u{position:absolute;transition:left .3s,top .3s,width .3s,height .3s,opacity .6s,filter .5s;filter:drop-shadow(0 6px 5px #000d)}.u.mine{cursor:pointer}.u.sel{filter:drop-shadow(0 0 2px #ffe9b8) drop-shadow(0 0 12px #ffcf70)}.u.tgt{cursor:pointer;filter:drop-shadow(0 0 2px #ffc9a0) drop-shadow(0 0 12px #ff5a1f)}.u.off>img{filter:grayscale(.8) brightness(.5)}.u.gone{opacity:0;filter:brightness(2.2) blur(5px)}
+.u.call::after{content:"";position:absolute;inset:-3px;box-shadow:0 0 0 2px #9fd0ff,0 0 22px #5aa8f0;border-radius:4px;animation:cl 2s ease-in-out infinite}@keyframes cl{50%{opacity:.25}}
+.u>img{width:100%;height:100%;max-width:none}.u .nm{position:absolute;left:15%;top:2.5%;height:14%;font-weight:600;line-height:1;display:flex;align-items:center;white-space:nowrap}.u svg{position:absolute;left:-6%;top:-5%;width:14.5%;height:62%}
+.or{position:absolute;display:flex;align-items:center;justify-content:center;background:center/contain no-repeat;color:#fff;font:700 20px var(--disp);text-shadow:0 0 5px #000,0 1px 3px #000}
+#wl{left:640px;top:318px;width:112px;height:112px;font-size:54px;z-index:3;transition:transform .2s;cursor:default}#wl.t{cursor:pointer;filter:drop-shadow(0 0 4px #ffd9b0) drop-shadow(0 0 22px #ff5a1f)}#wl.p{transform:scale(1.3)}
+.fl{position:absolute;z-index:60;font:700 46px var(--disp);color:#fff;-webkit-text-stroke:7px #4a0d06;paint-order:stroke;animation:fl 1s forwards;pointer-events:none}@keyframes fl{70%{opacity:1}to{translate:0 -70px;opacity:0}}
+#say{position:relative;z-index:8;margin:-34px auto 0;max-width:860px;min-height:92px;padding:0 20px 34px;text-align:center;font-size:23px;line-height:1.4;color:var(--hi);text-shadow:0 0 8px #000}#say button{color:var(--gold);text-decoration:underline;text-underline-offset:4px;margin-left:10px}
+/* choose your Guardian */
+.cg{position:relative;overflow:hidden;min-height:900px;background:#000;display:flex;flex-direction:column}
+.cg .bgs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;-webkit-mask:linear-gradient(#0000,#000 14%,#000 80%,#0000);mask:linear-gradient(#0000,#000 14%,#000 80%,#0000)}.cg .bgs img.on{opacity:1}
+.cg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(75% 85% at 34% 48%,#0000 30%,#000c 100%),linear-gradient(90deg,#0000 45%,#000b 78%),linear-gradient(#000b,#0000 24%,#0000 66%,#000e)}
+.cg .wrap{position:relative;z-index:2}.cg h2{text-align:center;padding-top:84px}
+.cb{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:end;flex:1}
+.cb .big{width:122%;max-width:none;height:auto;max-height:600px;object-fit:contain;object-position:50% 100%;margin-left:-13%;filter:drop-shadow(0 0 34px #000c);-webkit-mask:linear-gradient(90deg,#0000,#000 8% 92%,#0000),linear-gradient(#0000,#000 5%,#000 74%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 8% 92%,#0000) intersect,linear-gradient(#0000,#000 5%,#000 74%,#0000);animation:in .9s}@keyframes in{from{opacity:0;filter:brightness(0)}}
+.cb .t::before{content:"";position:absolute;z-index:-1;inset:-70px -60px -50px -90px;background:radial-gradient(closest-side,#040303e8 35%,#04030300)}.cb .t{position:relative;z-index:1;align-self:center;padding:20px 0;animation:in 1s}.cb h3{font-size:36px}.cb .el{color:var(--gold);font-size:22px;margin:4px 0 14px}.cb .cs{display:flex;gap:12px;margin-top:22px}.cs img{border-radius:5px;box-shadow:0 8px 22px #000;transition:transform .2s}.cs a:hover{transform:scale(1.75);transform-origin:50% 90%;position:relative;z-index:9}
+.pk{position:relative;z-index:3;display:flex;justify-content:center;gap:8px;padding:0 20px 78px;margin-top:-30px}.pk button{width:104px;text-align:center;font:600 18px var(--disp);font-variant:small-caps;color:#b7ab94;text-shadow:0 0 6px #000,0 1px 2px #000;opacity:.72;transition:opacity .2s}.pk img{width:62px;height:62px;margin:0 auto 7px;padding:4px;border-radius:50%;background:#0b0908;box-shadow:0 0 0 2px #6d5530,0 0 0 4px #0b0908,0 0 0 5px #3c2e1a;transition:box-shadow .2s}.pk button:hover,.pk button[aria-pressed=true]{opacity:1;color:#fff0c8}.pk button[aria-pressed=true] img{box-shadow:0 0 0 2px #e2bd74,0 0 0 4px #0b0908,0 0 0 5px #8a6a38,0 0 26px 6px #e9a94a80}
+/* dungeon, shop */
+.dg{position:relative;overflow:hidden;background:#050906 url(/images/home/jungle.webp) 50% 30%/cover;padding:100px 0 84px}.dg::before{content:"";position:absolute;inset:0;background:linear-gradient(#0b0a0a,#0000 22%,#0000 62%,#050705f2),linear-gradient(90deg,#040805e6 8%,#04080566 52%,#0000),radial-gradient(80% 80% at 60% 45%,#0000 45%,#000b)}
+.dg .wrap{position:relative}.dg h2{font-size:clamp(44px,6.4vw,88px)}.st{color:var(--gold);margin:8px 0 6px}.dg .in{max-width:31em}.dg .sal{position:absolute;right:20px;top:-70px;height:500px;width:auto;max-width:none;filter:brightness(.82) saturate(.85) drop-shadow(0 0 26px #000)}
+.rooms{position:relative;display:flex;gap:8px;overflow-x:auto;padding:22px max(20px,(100vw - 1240px)/2) 26px;scrollbar-color:#6d5530 #0000;scrollbar-width:thin}.rm{flex:0 0 292px;text-align:center}.rm img{height:232px;width:100%;object-fit:contain;filter:brightness(.82) saturate(.88) drop-shadow(0 20px 20px #000);transition:filter .3s,transform .3s}.rm:hover img{filter:brightness(1.12) drop-shadow(0 20px 20px #000);transform:translateY(-6px)}.rm strong{display:block;font:600 22px var(--disp);font-variant:small-caps;color:var(--hi);text-shadow:0 0 8px #000}.rm span{display:block;font-size:18px;line-height:1.3;color:#b9c2b0;max-width:14em;margin:2px auto 0;text-shadow:0 0 6px #000}
+.sh{position:relative;overflow:hidden;background:#0a0504 url(/images/home/shop.webp) 50% 30%/cover}.sh::before{content:"";position:absolute;inset:0;background:linear-gradient(#0b0a0a,#0000 20%,#0000 70%,#0b0a0a),radial-gradient(70% 90% at 72% 50%,#080302e0,#08030200),radial-gradient(90% 90% at 40% 50%,#0000 50%,#000c)}
+.sh .wrap{position:relative;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:50px;min-height:800px;align-items:end}.fox img{width:560px;max-width:none;margin-left:-70px;filter:brightness(.9) drop-shadow(0 0 30px #000);-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.sh .r{align-self:center;padding:90px 0 50px}#ln{font-style:italic;font-size:25px;line-height:1.4;color:var(--hi);min-height:2.8em;margin:14px 0 8px}
+.pks{display:flex;gap:22px;margin:26px 0 0;min-height:280px;align-items:flex-end}.pks>button{width:158px;filter:brightness(.88) drop-shadow(0 16px 16px #000);transition:filter .25s,transform .25s}.pks>button:hover{filter:brightness(1.15) drop-shadow(0 0 18px #e59a3a88);transform:translateY(-6px)}.pull{width:19%;animation:dl .6s both}@keyframes dl{from{opacity:0;transform:translateY(24px);filter:brightness(3)}}.pull img{border-radius:5px;box-shadow:0 10px 20px #000;transition:transform .2s}.pull img:hover{transform:scale(1.7);position:relative;z-index:5}
+/* news, end */
+.nw{position:relative;padding:92px 0 100px}.nw h2{text-align:center;margin-bottom:40px}.ng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 34px}.ng a{text-decoration:none;color:var(--ink)}.ng h3{font-size:25px;margin:18px 0 8px}.ng p{margin:0;font-size:19px;line-height:1.45}.ng .ld{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:40px;align-items:center}.ld .fr{aspect-ratio:16/9}.ld h3{font-size:40px;margin-top:0}.ld p{font-size:21px}.ng .fr{aspect-ratio:16/10}
+.end{position:relative;overflow:hidden;height:760px;background:#000}.end>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;-webkit-mask:linear-gradient(#0000,#000 20%,#000 52%,#0000 96%);mask:linear-gradient(#0000,#000 20%,#000 52%,#0000 96%)}.end .tx{position:absolute;left:20px;right:20px;bottom:70px;text-align:center}.end p{margin:10px 0 24px}
+@media(max-width:1000px){.cb,.sh .wrap,.ng,.ng .ld{grid-template-columns:minmax(0,1fr)}.cb{gap:0}.cb .big{width:100%;margin:0}.cb .t{padding:0 0 70px}.dg .sal{height:300px;opacity:.35;right:-30px}.sh .wrap{gap:0}.sh .fox{order:2;height:420px;overflow:hidden}.sh .r{padding-bottom:10px}.pk{flex-wrap:wrap;gap:12px 4px}.pk button{width:84px;font-size:16px}}
+@media(max-width:560px){.hero .kn{height:66%;bottom:26%}.hero .tx{bottom:70px}.pks{gap:10px;min-height:190px}.pks>button{width:31%}.pk button{width:30%}.pk img{width:52px;height:52px}#say{margin-top:8px}.sw{margin-top:0}}
 
-  // Hero art crossfade
-  const slides = [...document.querySelectorAll<HTMLImageElement>(".hero .slide")];
-  const dots = [...document.querySelectorAll<HTMLButtonElement>(".hero-dots button")];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = 0, timer: number | undefined;
-  const show = (i: number) => {
-    slides[cur].classList.remove("on"); dots[cur].classList.remove("on");
-    cur = (i + slides.length) % slides.length;
-    slides[cur].classList.add("on"); dots[cur].classList.add("on");
-  };
-  const start = () => { if (!reduce) timer = window.setInterval(() => show(cur + 1), 7000); };
-  dots.forEach((d) => d.addEventListener("click", () => { clearInterval(timer); show(+d.dataset.i!); start(); }));
-  start();
-
-  // Count-up numbers when the counters scroll into view
-  const nums = document.querySelectorAll<HTMLElement>("[data-count]");
-  if (!reduce) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const el = e.target as HTMLElement, to = +el.dataset.count!, t0 = performance.now();
-      const step = (t: number) => { const k = Math.min(1, (t - t0) / 1100); el.textContent = String(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step); io.unobserve(el);
-    }), { threshold: 0.6 });
-    nums.forEach((n) => io.observe(n));
-  }
-</script>
-
-<style>
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative;
-    min-height: min(92dvh, 52rem);
-    display: grid;
-    align-items: center;
-    padding-block: 7rem 5rem;
-    margin-block-start: -1rem;
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .hero-art { position: absolute; inset: 0; z-index: -2; background: #0b0d10; }
-  .slide {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
-    opacity: 0; transition: opacity 1.6s ease;
-    will-change: transform, opacity; backface-visibility: hidden; transform: translate3d(0, 0, 0) scale(1.02);
-  }
-  .slide.on { opacity: 1; animation: hero-zoom 12s linear forwards; }
-  @keyframes hero-zoom { from { transform: translate3d(0, 0, 0) scale(1.02); } to { transform: translate3d(0, 0, 0) scale(1.1); } }
-  .hero-shade {
-    position: absolute; inset: 0; z-index: -1;
-    background:
-      radial-gradient(ellipse at 25% 55%, hsl(210 30% 6% / 0.55), transparent 60%),
-      linear-gradient(90deg, hsl(210 20% 5% / 0.85), hsl(210 20% 5% / 0.25) 55%, transparent),
-      linear-gradient(transparent 55%, var(--clr-neutral-900));
-  }
-  .hero-content { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; align-items: center; }
-  .hero-copy { max-width: 36rem; }
-  .hero h1 { margin: 0.5rem 0 1rem; line-height: 0; }
-  .hero-logo { width: min(100%, 30rem); height: auto; filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.7)) drop-shadow(0 0 30px hsl(40 100% 60% / 0.15)); }
-  .hero-tag { font-size: var(--fs-md); line-height: 1.55; color: var(--clr-neutral-100); text-shadow: 0 1px 8px rgb(0 0 0 / 0.8); }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-block-start: 1.75rem; }
-
-  .version-badge {
-    display: inline-flex; align-items: center; gap: 0.55rem;
-    padding: 0.3rem 0.85rem; border-radius: 999px;
-    font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.03em; color: var(--clr-neutral-50); text-decoration: none;
-    background: hsl(210 20% 8% / 0.7); border: 1px solid hsl(40 100% 60% / 0.45); backdrop-filter: blur(4px);
-    &:hover { border-color: var(--clr-accent); }
-  }
-  .pulse { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: hsl(130 70% 55%); box-shadow: 0 0 0 0 hsl(130 70% 55% / 0.7); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 0.5rem hsl(130 70% 55% / 0); } 100% { box-shadow: 0 0 0 0 hsl(130 70% 55% / 0); } }
-
-  /* game-style buttons (global so other bands can reuse them on this page) */
-  :global(.btn-game) {
-    --edge: hsl(40 60% 55% / 0.7);
-    position: relative; display: inline-flex; align-items: center; justify-content: center;
-    padding: 0.75rem 1.6rem; min-height: 2.9rem;
-    font-family: var(--ff-brand); font-weight: 700; font-size: var(--fs-base); letter-spacing: 0.06em; text-transform: uppercase;
-    color: var(--clr-neutral-50); text-decoration: none;
-    background: linear-gradient(hsl(210 15% 18% / 0.85), hsl(210 15% 10% / 0.9));
-    border: 1px solid var(--edge);
-    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
-    transition: filter 0.15s, transform 0.15s;
-  }
-  :global(.btn-game:hover) { filter: brightness(1.25); transform: translateY(-1px); color: white; }
-  :global(.btn-game.primary) {
-    color: hsl(30 60% 10%);
-    background: linear-gradient(hsl(44 100% 72%), hsl(36 90% 52%) 55%, hsl(30 85% 40%));
-    border-color: hsl(45 100% 80%);
-    text-shadow: 0 1px 0 hsl(45 100% 85% / 0.6);
-  }
-  :global(.btn-game.primary:hover) { color: hsl(30 60% 8%); }
-
-  .fan { position: relative; width: 25rem; height: 25rem; }
-  .fan-card { position: absolute; top: 2rem; left: 50%; width: 11.5rem; transform-origin: 50% 120%; transition: transform 0.35s ease; }
-  .fan-card img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 14px 40px rgb(0 0 0 / 0.65); }
-  .f0 { transform: translateX(-50%) translateX(-6.5rem) rotate(-14deg); }
-  .f1 { transform: translateX(-50%) translateY(-1rem); z-index: 2; }
-  .f2 { transform: translateX(-50%) translateX(6.5rem) rotate(14deg); }
-  .fan:hover .f0 { transform: translateX(-50%) translateX(-8rem) rotate(-18deg); }
-  .fan:hover .f2 { transform: translateX(-50%) translateX(8rem) rotate(18deg); }
-  .fan-card:hover { z-index: 3; }
-
-  .hero-dots { position: absolute; bottom: 1.75rem; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 0.5rem; }
-  .hero-dots button { width: 2rem; height: 0.3rem; padding: 0; border: 0; border-radius: 2px; background: hsl(0 0 100 / 0.3); cursor: pointer; transition: background 0.3s; }
-  .hero-dots button.on { background: var(--clr-accent); }
-
-  /* ---------- ticker ---------- */
-  .ticker {
-    display: flex; align-items: center; gap: 1rem; padding: 0.7rem max(1rem, calc((100vw - 75rem) / 2));
-    background: linear-gradient(90deg, hsl(40 60% 20% / 0.35), hsl(210 15% 12%) 40%);
-    border-block: 1px solid hsl(40 60% 50% / 0.25);
-    color: var(--clr-neutral-100); text-decoration: none; font-size: var(--fs-sm);
-    &:hover .ticker-more { color: var(--clr-accent); }
-  }
-  .ticker-tag { flex: none; font-family: var(--ff-brand); font-weight: 700; color: var(--clr-accent); letter-spacing: 0.05em; text-transform: uppercase; }
-  .ticker-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .ticker-more { flex: none; color: var(--clr-neutral-300); }
-
-  /* ---------- counters ---------- */
-  .counters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; text-align: center; }
-  .counters div { display: grid; gap: 0.1rem; }
-  .counters strong { font-family: var(--ff-brand); font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1; background: linear-gradient(hsl(45 100% 80%), hsl(35 85% 50%)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .counters span { color: var(--clr-neutral-300); text-transform: uppercase; letter-spacing: 0.12em; font-size: var(--fs-sm); }
-
-  /* ---------- bands ---------- */
-  .band { padding-block: 4rem; }
-  .band-head { margin-block-end: 2rem; max-width: 40rem; }
-  .band-head h2, .spot-copy h2 { font-family: var(--ff-brand); font-size: var(--fs-2xl); letter-spacing: 0.02em; margin-block-end: 0.35rem; }
-  .band-head p { color: var(--clr-neutral-200); }
-  .kicker { font-family: var(--ff-brand); color: var(--clr-accent); text-transform: uppercase; letter-spacing: 0.15em; font-size: var(--fs-sm); font-weight: 700; }
-
-  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1.25rem; }
-  .pillar {
-    position: relative; padding: 1.75rem 1.5rem 1.5rem; overflow: hidden;
-    background: linear-gradient(160deg, hsl(210 15% 15%), hsl(210 15% 10%));
-    border: 1px solid hsl(40 50% 50% / 0.2); border-radius: 6px;
-    h2 { font-family: var(--ff-brand); font-size: var(--fs-xl); margin-block-end: 0.5rem; }
-    p { color: var(--clr-neutral-200); }
-  }
-  .pillar-n { position: absolute; right: 1rem; top: -0.5rem; font-family: var(--ff-brand); font-size: 5rem; font-weight: 800; color: hsl(40 60% 60% / 0.08); line-height: 1; }
-
-  /* element tiles */
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 0.75rem; }
-  .tile {
-    --glow: hsl(40 100% 60%);
-    position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; text-decoration: none; color: white;
-    border: 1px solid hsl(0 0 100 / 0.12); background: hsl(210 15% 12%);
-    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-    > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.75); transform-origin: 50% 30%; filter: saturate(0.8) brightness(0.75); transition: filter 0.3s, transform 0.4s; }
-    &::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, hsl(210 20% 5% / 0.95)); }
-    &:hover { transform: translateY(-4px); border-color: var(--glow); box-shadow: 0 0 0 1px var(--glow), 0 10px 30px -6px var(--glow); }
-    &:hover > img { filter: saturate(1.1) brightness(1); transform: scale(1.85); }
-  }
-  .tile-empty { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, color-mix(in hsl, var(--glow) 35%, transparent), transparent 70%); }
-  .tile-icon { position: absolute; z-index: 1; left: 0.6rem; bottom: 2.4rem; img { width: 2rem; height: 2rem; filter: drop-shadow(0 0 6px var(--glow)); } }
-  .tile-name { position: absolute; z-index: 1; left: 0.7rem; bottom: 1.15rem; font-family: var(--ff-brand); font-weight: 700; font-size: var(--fs-md); }
-  .tile-count { position: absolute; z-index: 1; left: 0.7rem; bottom: 0.4rem; font-size: 0.75rem; color: var(--clr-neutral-300); }
-  .el-light { --glow: hsl(50 100% 75%); } .el-darkness { --glow: hsl(285 60% 55%); } .el-fire { --glow: hsl(10 90% 55%); }
-  .el-water { --glow: hsl(205 90% 55%); } .el-earth { --glow: hsl(28 55% 45%); } .el-wind { --glow: hsl(255 45% 82%); }
-  .el-lightning { --glow: hsl(52 100% 60%); } .el-ice { --glow: hsl(190 90% 75%); } .el-nature { --glow: hsl(100 70% 45%); }
-
-  /* spotlight */
-  .spotlight { display: grid; grid-template-columns: minmax(14rem, 20rem) 1fr; gap: 3rem; align-items: center; position: relative; }
-  .spotlight::before { content: ""; position: absolute; inset: 2rem 0; z-index: -1; background: radial-gradient(ellipse at 20% 50%, hsl(40 80% 45% / 0.12), transparent 60%); }
-  .spot-card img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.6), 0 0 60px hsl(40 90% 55% / 0.15); }
-  .spot-meta { display: flex; gap: 0.75rem; align-items: center; color: var(--clr-neutral-200); .badge { padding: 0.2rem 0.7rem; border-radius: 999px; font-size: var(--fs-sm); } }
-  .spot-abilities { display: grid; gap: 0.85rem; margin-block: 1.25rem 0; max-width: 38rem;
-    div { padding-inline-start: 0.9rem; border-inline-start: 2px solid hsl(40 70% 55% / 0.6); }
-    dt { font-weight: 700; color: var(--clr-accent); font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.06em; }
-    dd { margin: 0; color: var(--clr-neutral-100); }
-  }
-
-  /* jump nav */
-  .jump { position: sticky; top: 0; z-index: 20; background: hsl(210 15% 8% / 0.88); backdrop-filter: blur(8px); border-block-end: 1px solid hsl(0 0 100 / 0.08); }
-  .jump-inner { max-width: 1200px; margin-inline: auto; padding: 0 1rem; display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
-  .jump a { flex: none; padding: 0.8rem 0.9rem; color: var(--clr-neutral-200); text-decoration: none; font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-block-end: 2px solid transparent; }
-  .jump a:hover { color: white; border-color: var(--clr-accent); }
-  .jump .jump-play { margin-inline-start: auto; color: var(--clr-accent); }
-  section[id] { scroll-margin-top: 3rem; }
-
-  .what { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 3rem; align-items: center; margin-block-end: 2rem; }
-  .what .band-head { margin: 0; }
-  .what .counters { padding: 0; grid-template-columns: repeat(2, 1fr); row-gap: 1.75rem; }
-  .pillar h3 { font-family: var(--ff-brand); font-size: var(--fs-lg); margin-block-end: 0.5rem; }
-
-  .newbie {
-    margin-block-start: 1.5rem; display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
-    padding: 1.25rem 1.75rem; border-radius: 6px;
-    background: linear-gradient(100deg, hsl(200 70% 25% / 0.45), hsl(210 15% 12%) 60%);
-    border: 1px solid hsl(200 80% 60% / 0.25);
-    h3 { font-family: var(--ff-brand); font-size: var(--fs-lg); margin-block-end: 0.25rem; }
-    p { margin: 0; color: var(--clr-neutral-200); }
-  }
-
-  .newbie-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-  /* how it works */
-  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: s; position: relative; }
-  .steps::before { content: ""; position: absolute; top: 1.75rem; left: 8%; right: 8%; height: 2px; background: linear-gradient(90deg, transparent, hsl(40 70% 55% / 0.5), transparent); z-index: -1; }
-  .steps li { text-align: center; padding: 0 0.5rem; }
-  .step-n {
-    display: inline-grid; place-items: center; width: 3.5rem; height: 3.5rem; margin-block-end: 1rem;
-    font-family: var(--ff-brand); font-weight: 800; font-size: var(--fs-lg); color: hsl(30 60% 10%);
-    background: radial-gradient(circle at 35% 30%, hsl(45 100% 80%), hsl(35 90% 50%) 60%, hsl(28 80% 35%));
-    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  }
-  .steps h3 { font-family: var(--ff-brand); font-size: var(--fs-lg); margin-block-end: 0.4rem; }
-  .steps p { color: var(--clr-neutral-200); }
-
-  /* modes */
-  .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
-  .mode {
-    padding: 1.25rem 1.4rem; border-radius: 6px; background: hsl(210 15% 12%); border: 1px solid hsl(0 0 100 / 0.08);
-    border-inline-start: 3px solid var(--clr-accent);
-    h3 { font-family: var(--ff-brand); font-size: var(--fs-md); margin-block-end: 0.35rem; }
-    p { margin: 0; color: var(--clr-neutral-200); font-size: var(--fs-sm); line-height: 1.6; }
-  }
-
-  /* features */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .feature { display: flex; flex-direction: column; }
-  .feature:first-child { grid-column: span 2; }
-  .feature:nth-child(-n+2) .feature-img { flex: 1; aspect-ratio: auto; min-height: 12rem; }
-  .feature { margin: 0; border-radius: 8px; overflow: hidden; background: hsl(210 15% 11%); border: 1px solid hsl(0 0 100 / 0.08); transition: transform 0.2s, border-color 0.2s; }
-  .feature:hover { transform: translateY(-3px); border-color: hsl(40 60% 55% / 0.4); }
-  .feature-img { aspect-ratio: 16 / 9; overflow: hidden; img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; } }
-  .feature:hover .feature-img img { transform: scale(1.05); }
-  .feature figcaption { padding: 1rem 1.2rem 1.2rem; h3 { font-family: var(--ff-brand); font-size: var(--fs-md); margin-block-end: 0.3rem; } p { margin: 0; color: var(--clr-neutral-200); font-size: var(--fs-sm); line-height: 1.6; } }
-  .soon {
-    margin-block-start: 1.5rem; padding: 1.25rem 1.5rem; border-radius: 6px; border: 1px dashed hsl(40 50% 55% / 0.35);
-    h3 { font-family: var(--ff-brand); font-size: var(--fs-md); color: var(--clr-accent); margin-block-end: 0.6rem; }
-    ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 0.5rem 2rem; }
-    li { line-height: 1.5; color: var(--clr-neutral-200); font-size: var(--fs-sm); }
-    strong { color: white; }
-  }
-
-  /* play CTA */
-  .cta { position: relative; overflow: hidden; isolation: isolate; padding-block: 4.5rem; margin-block: 2rem; }
-  .cta-bg { position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px); object-fit: cover; z-index: -2; filter: blur(3px) saturate(0.7); }
-  .cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, hsl(210 25% 4% / 0.75), hsl(210 25% 4% / 0.88) 55%), linear-gradient(hsl(210 10% 10%), transparent 15%, transparent 85%, hsl(210 10% 10%)); }
-  .cta-inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
-  .laptop { position: relative; filter: drop-shadow(0 25px 40px rgb(0 0 0 / 0.7)); }
-  .laptop-frame { position: relative; width: 100%; height: auto; pointer-events: none; }
-  /* screen hole of laptop.png: x 148-1051, y 56-617 of 1200x692 */
-  .laptop-screen { position: absolute; left: 12.33%; top: 8.09%; width: 75.25%; height: 81.07%; object-fit: contain; object-position: center; background: #050607; }
-  .cta-copy h2 { font-family: var(--ff-brand); font-size: var(--fs-2xl); margin-block: 0 0.5rem; text-shadow: 0 2px 12px rgb(0 0 0 / 0.8); }
-  .cta-copy p { color: var(--clr-neutral-100); max-width: 32rem; }
-  .btn-cta {
-    position: relative; overflow: hidden; display: inline-flex; flex-direction: column; align-items: center; margin-block-start: 1rem;
-    padding: 0.85rem 2.4rem 0.7rem; border-radius: 6px; text-decoration: none; color: hsl(30 60% 10%);
-    background: linear-gradient(hsl(46 100% 70%), hsl(36 95% 52%) 55%, hsl(28 90% 42%));
-    border: 1px solid hsl(45 100% 82%);
-    box-shadow: 0 0 0 1px hsl(30 80% 20%), 0 0 24px hsl(38 100% 55% / 0.45), inset 0 1px 0 hsl(50 100% 90% / 0.8);
-    animation: cta-glow 2.8s ease-in-out infinite;
-    transition: transform 0.15s;
-    &:hover { transform: translateY(-2px) scale(1.02); color: hsl(30 60% 8%); }
-    &::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, hsl(50 100% 95% / 0.65), transparent); transform: skewX(-20deg); animation: cta-sheen 3.5s ease-in-out infinite; }
-  }
-  .btn-cta-label { font-family: var(--ff-brand); font-weight: 800; font-size: var(--fs-md); letter-spacing: 0.06em; text-transform: uppercase; }
-  .btn-cta small { font-size: 0.75rem; font-weight: 600; opacity: 0.75; }
-  .cta-discord { margin-block-start: 1.25rem; font-size: var(--fs-sm); color: var(--clr-neutral-200); a { color: hsl(255 60% 85%); } }
-  @keyframes cta-glow { 50% { box-shadow: 0 0 0 1px hsl(30 80% 20%), 0 0 40px hsl(38 100% 55% / 0.75), inset 0 1px 0 hsl(50 100% 90% / 0.8); } }
-  @keyframes cta-sheen { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
-
-  /* news */
-  .news-head { display: flex; align-items: baseline; justify-content: space-between; max-width: none; gap: 1rem; a { color: var(--clr-neutral-200); text-decoration: none; } a:hover { color: var(--clr-accent); } }
-  .news { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.25rem; }
-  .news-card { display: flex; flex-direction: column; border-radius: 10px; overflow: hidden; background: hsl(210 15% 7%); color: inherit; text-decoration: none; border: 1px solid hsl(0 0 100 / 0.08); transition: transform 0.2s, border-color 0.2s; }
-  .news-card:hover { transform: translateY(-3px); border-color: hsl(40 60% 55% / 0.45); color: inherit; }
-  .news-img { position: relative; aspect-ratio: 16 / 9; img { width: 100%; height: 100%; object-fit: cover; } }
-  .news-tag { position: absolute; left: 1.25rem; bottom: -0.7rem; padding: 0.2rem 0.6rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: hsl(30 60% 10%); background: var(--clr-accent); }
-  .news-body { display: grid; gap: 0.4rem; padding: 1.4rem 1.25rem 1.5rem; small { color: var(--clr-neutral-400); } strong { font-family: var(--ff-brand); font-size: var(--fs-lg); line-height: 1.2; } span { color: var(--clr-neutral-200); font-size: var(--fs-sm); line-height: 1.6; } }
-
-  @media (max-width: 60rem) {
-    .hero-content { grid-template-columns: 1fr; }
-    .fan { width: 100%; height: 17rem; }
-    .fan-card { width: 8.5rem; }
-    .f0 { transform: translateX(-50%) translateX(-5rem) rotate(-12deg); }
-    .f2 { transform: translateX(-50%) translateX(5rem) rotate(12deg); }
-    .spotlight { grid-template-columns: 1fr; }
-    .what, .cta-inner { grid-template-columns: 1fr; }
-    .features { grid-template-columns: repeat(2, 1fr); }
-    .steps { grid-template-columns: 1fr; gap: 2rem; }
-    .steps::before { display: none; }
-    .spot-card { max-width: 16rem; }
-  }
-  @media (max-width: 40rem) {
-    .hero { padding-block: 5.5rem 4rem; }
-    .counters { grid-template-columns: repeat(2, 1fr); row-gap: 1.75rem; }
-    .tiles { grid-template-columns: repeat(3, 1fr); }
-    .features { grid-template-columns: 1fr; }
-    .feature:first-child { grid-column: auto; }
-    .ticker-more { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .slide, .slide.on { transform: none; animation: none; transition: opacity 0.6s; }
-    .btn-cta, .btn-cta::after { animation: none; }
-  }
+.cg .all{position:relative;z-index:3;text-align:center;margin:-40px 0 84px}.cs a{width:31%;transition:transform .2s}.cs a img{width:100%}
 </style>

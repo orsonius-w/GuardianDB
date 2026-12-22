@@ -1,41 +1,17 @@
 ---
-import Nav from "../nav.astro";
+import { navLeft, navRight } from "../../data/navData";
+const here = Astro.url.pathname;
+const current = (m: string[]) => (m.some((x) => here.startsWith(x)) ? "page" : undefined);
 ---
 
-<header>
-  <div class="base-layout">
-    <div class="header">
-      <div class="col">
-        <div class="branding">
-          <a href="/">
-            <img src="/images/brand/logo.webp" alt="Guardian" width="900" height="180" />
-          </a>
-        </div>
-      </div>
-      <div class="col">
-        <Nav />
-      </div>
-    </div>
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      {navLeft.map((i) => <a href={i.path} aria-current={current(i.match)}>{i.name}</a>)}
+    </nav>
+    <a class="lg" href="/"><img src="/images/home/logo.webp" alt="Guardian" width="800" height="147" /></a>
+    <nav aria-label="More">
+      {navRight.map((i) => <a href={i.path} aria-current={current(i.match)} {...(i.path.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{i.name}</a>)}
+    </nav>
   </div>
 </header>
-
-<style>
-  header {
-    padding-block: 2rem;
-  }
-
-  .header {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .branding img {
-    width: auto;
-    height: 38px;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
-  }
-</style>

@@ -11,7 +11,7 @@
 }
 
 html {
-  color-scheme: light; /*dark; Default dark */
+  color-scheme: dark;
   hanging-punctuation: first last; /* Not supported in Chrome */
 }
 
@@ -56,35 +56,35 @@ p {
   /* colors */
 
   --clr-brand: hsl(200 95% 10%);
-  --clr-primary: hsl(200 95% 55%);
+  --clr-primary: hsl(37 52% 62%);
   --clr-secondary: hsl(15 95 55);
-  --clr-accent: hsl(40 100% 60%);
+  --clr-accent: hsl(37 60% 62%);
 
-  --clr-neutral: hsl(210 10% 50%);
-  --clr-neutral-50: hsl(210 10% 95%);
-  --clr-neutral-100: hsl(210 10% 90%);
-  --clr-neutral-200: hsl(210 10% 80%);
-  --clr-neutral-300: hsl(210 10% 70%);
-  --clr-neutral-400: hsl(210 10% 60%);
-  --clr-neutral-500: hsl(210 10% 50%);
-  --clr-neutral-600: hsl(210 10% 40%);
-  --clr-neutral-700: hsl(210 10% 30%);
-  --clr-neutral-800: hsl(210 10% 20%);
-  --clr-neutral-900: hsl(210 10% 10%);
-  --clr-neutral-950: hsl(210 10% 5%);
+  --clr-neutral: hsl(36 9% 50%);
+  --clr-neutral-50: hsl(36 9% 95%);
+  --clr-neutral-100: hsl(36 9% 90%);
+  --clr-neutral-200: hsl(36 9% 80%);
+  --clr-neutral-300: hsl(36 9% 70%);
+  --clr-neutral-400: hsl(36 9% 60%);
+  --clr-neutral-500: hsl(36 9% 50%);
+  --clr-neutral-600: hsl(36 9% 40%);
+  --clr-neutral-700: hsl(36 9% 30%);
+  --clr-neutral-800: hsl(36 9% 20%);
+  --clr-neutral-900: hsl(36 9% 10%);
+  --clr-neutral-950: hsl(36 9% 5%);
 
   /*font families*/
   /* web fonts (Google Fonts, SIL Open Font License) - see layout/head.astro */
   --ff-brand: "Cinzel", "Times New Roman", serif; /* display headings */
-  --ff-secondary: "Source Serif 4", Georgia, serif; /* labels, nav, card names */
-  --ff-base: "Mukta Malar", system-ui, sans-serif; /* body text - the game's UI font */
+  --ff-secondary: "EB Garamond", Georgia, serif; /* labels, nav, card names */
+  --ff-base: "EB Garamond", Georgia, serif; /* body text */
 
   /* font sizes */
 
-  --fs-xs: clamp(0.5rem, 0.75vw, 0.75rem);
-  --fs-sm: clamp(0.75rem, 1vw, 1rem);
-  --fs-base: clamp(1rem, 1.125vw, 1.125rem);
-  --fs-md: clamp(1.125rem, 1.5vw, 1.5rem);
+  --fs-xs: 0.9rem;
+  --fs-sm: 1.08rem;
+  --fs-base: clamp(1.15rem, 1.35vw, 1.28rem);
+  --fs-md: clamp(1.25rem, 1.6vw, 1.5rem);
   --fs-lg: clamp(1.5rem, 1.75vw, 1.75rem);
   --fs-xl: clamp(1.75rem, 2vw, 2rem);
   --fs-2xl: clamp(2rem, 3vw, 3rem);
@@ -187,10 +187,10 @@ p {
 }
 
 a {
-  color: hsl(from var(--clr-primary) h s 42);
+  color: hsl(37 55% 64%);
 
   &:hover {
-    color: hsl(from var(--clr-primary) h s 49);
+    color: hsl(40 90% 80%);
   }
 }
 

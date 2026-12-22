@@ -1,6 +1,5 @@
 ---
 import { render } from "astro:content";
-import Pagesection from "../../components/sections/pagesection.astro";
 import Layout from "../../layout/layout.astro";
 import { newsPosts, formatDate } from "../../lib/news";
 import "../../styles/wiki-style.css";
@@ -12,19 +11,19 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title={`${post.data.title} | Guardian`} description={post.data.description}>
-  <Pagesection size="md">
-    <article class="wiki-article">
-      <p class="news-meta"><a href="/news/">News</a> · {post.data.category} · <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></p>
+<Layout title={`${post.data.title} | Guardian`} description={post.data.description} image={post.data.image}>
+  <div class="news-art">
+    {post.data.image && <div class="cover fr"><img src={post.data.image} alt="" /></div>}
+    <article class:list={["wiki-article", { bare: !post.data.image }]}>
       <h1>{post.data.title}</h1>
-      <p class="lede">{post.data.description}</p>
-      {post.data.image && <img class="cover" src={post.data.image} alt="" />}
+      <p class="news-meta"><a href="/news/">News</a> · {post.data.category} · <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time></p>
+      <p class="lead">{post.data.description}</p>
       <div class="prose"><Content /></div>
     </article>
-  </Pagesection>
+  </div>
 </Layout>
 
 <style>
-  .news-meta { color: var(--clr-neutral-400); }
-  .cover { margin-block: 1.5rem 0; border-radius: var(--radius-md); height: auto; }
+  .news-meta { color: var(--dim); }
+  article.bare { margin-top: 5rem; }
 </style>

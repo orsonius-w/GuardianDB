@@ -447,10 +447,11 @@ const dataFor = (card: Card) => ({
   .gallery-filter {
     display: grid;
     gap: 0.9rem;
-    padding: 1rem;
-    border: 1px solid hsl(0 0 100 / 0.15);
-    border-radius: var(--radius-md);
-    background: hsl(0 0 100 / 0.03);
+    padding: 0.4rem;
+    border: 24px solid;
+    border-image: url(/images/home/frame.webp) 76 stretch;
+    background: #0a0807b3;
+    background-clip: border-box;
   }
   .filter-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: end; }
 
@@ -512,7 +513,7 @@ const dataFor = (card: Card) => ({
   .view-btn { border-radius: 0; }
   .view-btn:first-of-type { border-radius: var(--radius-base) 0 0 var(--radius-base); }
   .view-btn:last-of-type { border-radius: 0 var(--radius-base) var(--radius-base) 0; border-left: 0; }
-  .view-btn[aria-pressed="true"] { background: var(--clr-primary); color: hsl(200 95% 10%); border-color: var(--clr-primary); font-weight: var(--fw-bold); }
+  .view-btn[aria-pressed="true"] { background: var(--clr-primary); color: #1c1206; border-color: var(--clr-primary); font-weight: var(--fw-bold); }
 
   .card-count { margin-block: 1rem; color: var(--clr-neutral-300); }
   .no-results { color: var(--clr-neutral-300); font-style: italic; }
