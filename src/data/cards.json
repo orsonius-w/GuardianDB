@@ -39009,7 +39009,7 @@
   "keywords": [
    "Flying"
   ],
-  "text": "Flying\nIf this card would be put into your graveyard from your deck or hand, put it into your Guarded Zone instead.",
+  "text": "Flying\nWhenever this card is put into your graveyard from your deck or hand, put it into your Guarded Zone.",
   "summonSpells": "",
   "activationCost": [],
   "workerCost": null,
