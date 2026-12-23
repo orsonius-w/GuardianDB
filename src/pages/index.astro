@@ -12,6 +12,10 @@ const dungeon = posts.find((p) => p.id === "2026-12-dungeon-open"); // links the
 <Layout title="Guardian: the tactical card game" description="Guardian is a collectible card game fought on a battlefield: grid tactics, nine elements, free to play on PC.">
 <section class="hero"><img class="bg" src="/images/home/hero.webp" alt=""><div class="fl1"></div><div class="smk"></div><img class="kn" src="/images/home/g_varkath.webp" alt="Varkath, the Oathbroken"><div class="smk" style="height:44%;opacity:.8;animation-duration:55s;animation-direction:reverse"></div><div class="sh1"></div><div class="tx"><h1>A card game fought on a battlefield</h1><p>Collectible cards and grid tactics in one game. Free to play on PC.</p><div class="go"><a class="btn" href={SITE_LINKS.itch}>Play for free</a><a class="btn i" href="/learn/">Learn to play</a></div></div><div class="ed"></div></section>
 
+<section class="nb" id="board"><div class="wrap"><h2>The new board</h2><p>Every fight now stands on a battlefield you can tilt and zoom.</p>
+<div class="fr"><video muted loop playsinline preload="none" poster="/images/news/new-board.webp" aria-label="A fight in Guardian: the camera tilts down over the board, a Summon attacks, a card is played, the Treasure Chest opens"><source src="/video/new-board.mp4" type="video/mp4"></video></div>
+<p class="more"><a href="/news/2026-12-new-board/">What's new on it</a></p></div></section>
+
 <section class="turn" id="learn"><img class="war" src="/images/home/war.webp" alt=""><div class="wrap"><h2>Wystan has 3 Life left</h2><p>It is your turn. Move your Summons, choose your attacks, and end it.</p></div>
 <div class="sw"><div id="st"><img id="wy" src="/images/home/g_wystan.webp" alt="Wystan, Banner-Captain, the enemy Guardian"><img class="gr" src="/images/home/ground.webp" alt=""><svg class="b" viewBox="0 0 980 880"></svg><button class="or" id="wl" aria-label="Wystan's Life" style="background-image:url(/images/home/o_life.webp)">3</button></div></div><div id="say" role="status"></div></section>
 <div class="rail"><img src="/images/home/i_profile.webp" alt=""></div>
@@ -34,6 +38,13 @@ const dungeon = posts.find((p) => p.id === "2026-12-dungeon-open"); // links the
 <section class="end" id="play"><img src="/images/home/queen.webp" alt=""><div class="tx"><h2>She is waiting</h2><p>The alpha is free on itch.io.</p><div class="go"><a class="btn" href={SITE_LINKS.itch}>Play for free</a><a class="btn i" href={SITE_LINKS.discord}>Join the Discord</a></div></div></section>
 </Layout>
 <script is:inline src="/js/home.js"></script>
+<script is:inline>
+{ // the board's film plays while it is on the screen; with reduced motion it waits for a click
+  const v = document.querySelector('.nb video');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) v.controls = true;
+  else new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => { v.controls = true; }) : v.pause(), { threshold: .35 }).observe(v);
+}
+</script>
 
 <style is:global>
 main button{background-color:transparent;border:0;color:inherit;cursor:pointer}main :is(h1,h2,h3){margin:0}
@@ -46,6 +57,8 @@ main button{background-color:transparent;border:0;color:inherit;cursor:pointer}m
 .hero .sh1{inset:auto 0 0;height:66%;background:linear-gradient(#0000,#070707e0 62%,#070707)}
 .hero .ed,.edge{left:0;right:0;bottom:-1px;height:90px;background:#0b0a0a url(/images/home/stone.webp) 50% 0/1024px;-webkit-mask:url(/images/home/edge.webp) 50% 0/1800px 100% repeat-x;mask:url(/images/home/edge.webp) 50% 0/1800px 100% repeat-x}
 .hero .tx{left:20px;right:20px;bottom:104px;text-align:center}.hero h1{font-size:clamp(38px,5.4vw,76px)}.hero .tx p{font-size:24px;color:#ddd3bf;margin:12px auto 24px;max-width:32em;text-shadow:0 1px 4px #000,0 0 14px #000}.go{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center}
+/* the new board */
+.nb{position:relative;padding:70px 0 40px;text-align:center;background:#0b0a0a}.nb h2+p{margin:10px auto 34px;max-width:34em}.nb .fr{max-width:1160px;aspect-ratio:16/9;margin:0 auto}.nb video{display:block;width:100%;height:100%;object-fit:cover}.nb .more{margin:22px 0 0;font-size:21px}
 /* playable turn */
 .turn{position:relative;overflow:hidden;padding:84px 0 0;text-align:center;background:#090707}.turn .war{position:absolute;left:50%;top:0;width:max(100%,1700px);max-width:none;translate:-50% 0;-webkit-mask:linear-gradient(#0000,#000 22%,#000 66%,#0000);mask:linear-gradient(#0000,#000 22%,#000 66%,#0000);filter:brightness(.72)}
 .turn .wrap{position:relative}.turn h2+p{margin:10px auto 0;max-width:34em;text-shadow:0 0 8px #000,0 0 14px #000}
