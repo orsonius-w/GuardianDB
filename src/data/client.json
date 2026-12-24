@@ -1,8 +1,26 @@
 {
- "version": "Alpha 0.3.259",
- "build": 1160,
- "synced": "2026-12-23",
+ "version": "Alpha 0.3.262",
+ "build": 1163,
+ "synced": "2026-12-24",
  "notes": [
+  {
+   "build": 1163,
+   "date": "2026-12-24",
+   "version": "0.3.262",
+   "body": "**The Vast Jungle grows round the board, and the fight is seen from above.**\n\n- **Vast Jungle is a jungle.** Earth, moss and roots spread over the ground, broken giants and ferns grow up beside the fields, and sunlight moves through the leaves. It has its own bird song. It leaves the piles, the players and every field free, whatever the camera does. Another Terrain lying on it ends in an uneven bank.\n- **From above is the usual view.** The eye beside the gear leans the table and brings it back. Dragging the mouse no longer turns anything: the wheel zooms, Shift and the wheel lean the table, a click on the wheel returns.\n- **The piles answer you.** A deck lifts its top card, the Treasure Chest opens with a glow, the Graveyard sends up wisps and the Void stirs, when you rest the mouse on them, click them, or when something happens there.\n- **The piles' names can be turned off:** Settings, Graphics, \"Pile Names\". The numbers stay.\n- **The Permanents fold from anywhere in their heading.** Only the words answered before; now the arrow is a button and the count works too.\n- **The dungeon:**\n  - The Sunken Temple, the second floor, has its own song. The Canopy, the first floor, has jungle birds.\n  - A Guardian no longer covers the Summon in front of them, and the violet Exhaustion band lies on their medallion instead of round it.\n  - Silk is heard whoever spins it, the Orb Weaver too.\n- **Fixed: Escape Rope works in the enemy's turn.** Its Quick ability could not be clicked while you were asked to respond. The same went for every Equipment with an ability of its own.\n- **Fixed: no coloured rectangle** is left standing at the end of a Summon's death.\n- **Workers are sharp** at their new size, and their names sit in the middle of the band."
+  },
+  {
+   "build": 1162,
+   "date": "2026-12-24",
+   "version": "0.3.261",
+   "body": "**Seven boards to fight on, and the Vast Sea is real water.**\n\n- **Choose your battlefield:** Settings, Graphics, \"Battlefield\" shows seven boards as pictures: the Open Field you know, the War Table, the Cartographer's Table, the Slate Sanctuary, the Silverstone Plaza, the Sunstone Court and the Mosswood Clearing. It changes at once, also in the middle of a fight. Online, everybody sees their own. The campaign, the Ordeals and the dungeon keep their own ground.\n- **The Vast Sea floods the board.** Waves, light on the sand, corals and drifting weed, in place of a painting. Another Terrain lying on it ends in a wet, uneven bank.\n- **The 3D fight screen is tidier:**\n  - The grid is quiet: only corners, until a field matters.\n  - The turn is one line of five stones over End Turn, with the phase in its owner's colour. Click a stone to stop there. Skip stands beside End Turn.\n  - The Log is a small clock at the left edge and opens there, so the board stays visible.\n  - The eye beside the gear looks from above and back again.\n  - Summons and Workers are larger, and the black behind their numbers is gone.\n- **Hazards are easier to read.** Silk is a web of threads, every hazard has its own sign in the corner of its field, and resting the mouse on the sign explains it.\n- **Exhaustion is a violet band round your Guardian** in the dungeon, with marks where it starts to hurt.\n- **The merchant tells you what gear does** without hovering, and the light behind it shows how rare it is.\n- **Every Expedition level pays 5 Coins** instead of 2."
+  },
+  {
+   "build": 1161,
+   "date": "2026-12-23",
+   "version": "0.3.260",
+   "body": "**Choosing an element is one row of glass balls now, and the Anthill Crossing is alive.**\n\n- **\"Choose an element\" shows all nine at once,** always in the same order, with the number keys from left to right. Nothing is cut off any more.\n- **It knows your hand.** When the choice makes Energy, a green line says how many cards in your hand need each element, and the highlight starts on the one you need most. The ball you take flies to your Energy.\n- **Long lists fit the screen:** from six answers on they stand in two columns, and a list that is still too tall scrolls. Long answers use two lines.\n- **After a look at the board with Tab** the highlight is where you left it.\n- **Wind is lavender** in the glass balls, not mint green.\n- **The Anthill Crossing** has roots, moss, ferns and a real cleft under it.\n- **Six dungeon cards have their own art:** Gold Dust, Ripe Mango, Shiny Pebble, Loose Tile, March of the Hive and Deep Meditation.\n- **Fixed: Hunted by Wolves was not shown on the Stack** when the Summon it answers came from a Spell or ability a player had the chance to respond to; you only got the token. Every triggered ability in that spot was skipped like this. They are all shown now.\n- **Fixed: Maelstrom Marid's card is picked up for you again** when its ability resolves, ready to be placed. It only went to your hand, and you had to click it yourself."
+  },
   {
    "build": 1160,
    "date": "2026-12-23",
@@ -32,24 +50,6 @@
    "date": "2026-12-22",
    "version": "0.3.255",
    "body": "**A fight can be played on a 3D board.** Settings, Graphics, \"3D Board (next fight)\". It is off until you tick it, and the original board is unchanged.\n\n- **The cards lie on the ground.** A Summon that moves is lifted and set down, one that attacks lunges, one that dies burns where it lay. Blue flags are yours, red flags the enemy's.\n- **The mouse wheel tilts the board**, a click on the wheel puts it back.\n- Terrain, the dungeon rooms' floors and hazards lie flat on the ground. Everything around the board (Permanents, Energy, piles, hand, phases) is the same as before.\n- Workers, Buildings, Walls and Summons in Stasis are still upright tiles. A watched tournament stays on the 2D board.\n- **For the designer:** the start screen has \"3D board (debug)\", the test scene with the surroundings, the piles and the ten Elements."
-  },
-  {
-   "build": 1155,
-   "date": "2026-12-22",
-   "version": "0.3.254b",
-   "body": "- **Freezing and poisoning are heard.** Your ice freeze sounds play when a Summon becomes Frozen, your poison sound when one gets a Poison counter, together with the blow if an attack did it. Several Summons at once make one sound.\n- **The trinkets have their pictures:** Jade Bead, Obsidian Mirror and Gold Ear Spool show your art instead of a Ducat."
-  },
-  {
-   "build": 1154,
-   "date": "2026-12-21",
-   "version": "0.3.254a",
-   "body": "- **Fixed: the dungeon could not be left.** On the page before the run, the back arrow and Escape opened the same page again. Both go to the start screen now."
-  },
-  {
-   "build": 1153,
-   "date": "2026-12-21",
-   "version": "0.3.254",
-   "body": "**The dungeon is open to everyone, as a test:** \"Dungeon: Tocaquatl (test)\" at the bottom right of the start screen. Salvian brings his own deck, so nothing has to be collected first. Rewards are counted but not paid into your account yet.\n\n- **One page after a fight.** The victory page shows everything the fight paid as pictures: Ducats, trinkets, Guardian gear with its text, cards. When there is no card to pick you go straight on to the paths; when there is one, the next page asks only for the card. Life gained is green, Life lost red, Exhaustion purple.\n- **The merchant is new**, from your mockup: the wares on a rail with their prices under them, a card shown large under the mouse, gear explained, SOLD stamped on what you bought, and each deal told under your Ducats. New: **one card is on sale** (25% off), and **Reroll** (15 Ducats, three times at each merchant) replaces everything not sold yet.\n- **The camp:** the Rest button is only as wide as Read the Stars.\n- **Sounds:** monkeys have their own; Ducats gained, Ducats spent and Rest are heard.\n- **Orb Weaver** now reads \"Assault - If the attacked Summon is on Silk, this Summon has Swiftstrike and its damage ignores Defense for this combat.\"\n- **Delver's Repair Kit:** the sentence about printed values is gone. It does the same.\n- **Lamplighter Captain** has a woman's voice.\n- **Fixed:** Summons that a room drops in (The Drop), spiders that hatch and new Egg Sacs got the Challenge's extra Life a moment late. They have it at once."
   }
  ]
 }
