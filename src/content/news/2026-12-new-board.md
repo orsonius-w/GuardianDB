@@ -19,7 +19,7 @@ Now it does. Since Alpha 0.3.259, every fight stands on the new board.
 
 ## The board is in the middle
 
-Hold the mouse wheel to tilt the view, turn it to zoom. From above you see every distance. From lower down you stand behind your Guardian.
+Turn the mouse wheel to zoom. Hold Shift while you do, and the table tilts. From above you see every distance. From lower down you stand behind your Guardian.
 
 Everything else moved to the sides: your Energy and Permanents on the left, your piles on the right. This is what it looked like before:
 
