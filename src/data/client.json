@@ -1,8 +1,26 @@
 {
- "version": "Alpha 0.3.262",
- "build": 1163,
- "synced": "2026-12-24",
+ "version": "Alpha 0.3.264",
+ "build": 1166,
+ "synced": "2026-12-25",
  "notes": [
+  {
+   "build": 1166,
+   "date": "2026-12-25",
+   "version": "0.3.264",
+   "body": "**Seven more Terrains are places instead of pictures.**\n\n- **The Vast Desert, the Thousand Mouths and the Consecrated Fields are the ground itself:** dunes with blowing sand and a stone arch, a grey valley under a broken ridge, a meadow in evening light. They spread out from the middle of the board, and what stands beside them rises out of the ground.\n- **The Corrupted Bog is mud:** pools, living veins, roots at its rim, mist and spores. **The Clear Lake is water** you can see the stones in. Each lies on its half, on whatever the ground is, on the Vast Sea and the Desert too.\n- **Cragtooth Secret Tunnels and Smugglers' Run are paths cut into the ground,** down the column they were played on. Beside water, or beside a Terrain that is still a picture, they stay pictures as well.\n- **Mosswood Clearing and Slate Sanctuary have surroundings:** the forest floor and the old flagstones go on outside the frame.\n- Simple graphics and the Classic Board keep the pictures. Which fields a Terrain covers has not changed."
+  },
+  {
+   "build": 1165,
+   "date": "2026-12-25",
+   "version": "0.3.263",
+   "body": "**Hazards, Traps and ailments are things on the board now; every achievement has its medal; three new songs.**\n\n- **Every hazard is a thing on the 3D board:** fire burns, ice glitters, water moves, a Tornado turns, Boulders, Honeycomb, Caltrops and Ducats lie on their fields. A small sign in the corner says which it is and how long it stays. A hazard that does something lights up.\n- **A Trap you may see lies on its field:** iron jaws for one field, a line across the row for a Trap that watches all of it. Hidden Traps stay hidden.\n- **Ailments cover the Summon:** a Frozen one is caught in ice, a Burning one is on fire, a Poisoned one drips, a Petrified one is stone, and so on, all of them at once if need be.\n- **Achievements have pictures,** one medal each.\n- **Burning Energy, paying with it, naming a card and \"are you sure?\"** look like the rest of the game. The burn at the End Phase starts on what you miss least; you still confirm it.\n- **New music:** Seven Oaths in Stone (more often with a Light Guardian), Sunlight Through the Trench (Water) and The Stone Caller's Rite (Quatl most of all, also Lightning and Nature).\n- **New sounds:** a splash when a Water Summon's magic hits or somebody steps into water, a Trap that springs, and a click on the ground.\n- **The victory jingle only plays when you win.** After a loss the music fades out.\n- **Auviin's Gabl shows the card** it asks about.\n- **Fixed: a Summon's Equipment and Enchantments no longer hide behind its keyword texts** when you look at it.\n- **Fixed: Doom Counters show at once** on Circle of Protection, Charged Air and every other Permanent.\n- **Fixed: War Paint's picture** was black on the table."
+  },
+  {
+   "build": 1164,
+   "date": "2026-12-24",
+   "version": "0.3.262a",
+   "body": "**Goblin decks no longer make the game stutter.**\n\n- **Fixed: the game froze for a moment at every click with Goblin Link in play.** \"Each Goblin you control has each Skill any other Goblin you control has\" was worked out again for every Goblin, every Skill and every other Goblin, several times each time the board was drawn. Now it is worked out once.\n- **Every deck feels it:** picking up a Summon, moving and attacking are quicker on a full board."
+  },
   {
    "build": 1163,
    "date": "2026-12-24",
@@ -32,24 +50,6 @@
    "date": "2026-12-22",
    "version": "0.3.258",
    "body": "**The notes from playing the 3D board and the dungeon, and a temple floor.**\n\n- **Tocaquatl has its floor.** On the 3D board the whole table is the temple's stone now, with ferns and broken stone round it instead of the open field.\n- **The grid is easier to see** in dungeon rooms and on a Terrain, on both boards: light lines with a dark edge.\n- **Cards you can take are shown large** while the mouse is on them: after a fight, in the deck list, and on the victory page (the merchant did it already).\n- **What the game asks of you stands at the right side**, just above End Turn, not at the top over the enemy's hand (3D board).\n- **A button that waits for you glows**, slowly: Resolve, Pass, Done, Decline (both boards).\n- **Buildings and Workers stay inside their marked ground** on the 3D board.\n- **Exhaustion is calmer.** The violet pulse starts at 20, not at 8, and comes once, at the start of your turn.\n- **The Orb Weaver on Exploration bites.** It still stays home, but comes out for a Summon it can hurt this turn.\n- **The Hive on Challenge is harder than on Exploration again:** a second Hive Hornet, a second Rally the Swarm, and the Mantis wakes a turn earlier.\n- **Fixed: Silk and Grasping Roots stop a Summon on the Fast Lane too.**\n- **Forlorn Soul uses the Stack.** Going from your deck or hand to the graveyard is a trigger now, so both players can respond before it comes to the Guarded Zone. Its text says so."
-  },
-  {
-   "build": 1158,
-   "date": "2026-12-22",
-   "version": "0.3.257",
-   "body": "**The 3D board, round two: new Summons, new Guardians, and nothing covers a number any more.** Still Settings, Graphics, \"3D Board (next fight)\"; the original screen is unchanged.\n\n- **Summons are painted plates** that fill their field: your card art in its Element's frame, the name always readable. The front edge has the numbers from left to right: Life (the largest), Mana, Attack, Defense, Magic, Resistance, and Movement at the right end.\n- **The Life orb drains** as Life is lost. The green line is gone.\n- **Whose it is:** a small stone at the top right, a blue diamond for yours, a red cross for the enemy's, and a faint light under the card. The flags are gone.\n- **Signs have their own places:** combat type and keywords at the right side of the picture, ailments at the left, attached cards at the right edge, a hazard in the corner of its field.\n- **Guardians are metal medallions.** The head stands out of the ring, Life at the bottom, Attack or Magic on the left, the activated ability on the right: lit when you can use it, one click uses it. The active player's medallion glows.\n- **End Turn is smaller and at the bottom right.** The hints and the casting bar moved to the enemy's hand, off the Guardian.\n- **More Energy than you can store** shows as \"7 / 6 Energy · 1 lost at end of turn\", with the extra balls behind the sockets.\n- **\"Your turn\" and \"Enemy turn\"** sweep across the middle; a click skips it.\n- **Rest the mouse on an enemy** and the fields it could reach on its next turn turn a quiet red.\n- **Flying Summons hover** over their field.\n- **Fixed:** card backs stood there for seconds before the opening hand; Summons jumped when the view changed; a dungeon enemy could carry the name of your last Bot Match opponent (\"Wystan, Banner-Captain\")."
-  },
-  {
-   "build": 1157,
-   "date": "2026-12-22",
-   "version": "0.3.256",
-   "body": "**The 3D fight has the whole screen of the proposal, not only its board.** Still Settings, Graphics, \"3D Board (next fight)\", still off until you tick it; the original screen is unchanged.\n\n- **The board stands in the middle**, with the grass, columns, crystals and trees round it.\n- **Left:** each player's portrait and name, their Energy as glass balls (one socket for each Energy they can store), and their Permanents as small pictures. A press on \"Your Permanents\" folds them to one sign for each kind. Gold round a picture: it can be used now.\n- **Cards attached to a Summon** lie under that Summon and not in the list. Rest the mouse on the Summon and they fan out, readable.\n- **Right:** Deck, Treasure Chest, Graveyard and Void as things on the ground with their numbers, clicked as before. Between them the phases and a big End Turn button; Log and Skip under it.\n- **Your hand** lies along the bottom edge and a card rises when it is picked up. The enemy's peeks in at the top.\n- **The mouse wheel zooms now.** Drag the ground up or down, or hold the wheel down, to tilt. \"Reset view\" and \"From above\" are under the End Turn button.\n- With an Item or a Terrain in hand, a press anywhere on your Permanents plays it."
-  },
-  {
-   "build": 1156,
-   "date": "2026-12-22",
-   "version": "0.3.255",
-   "body": "**A fight can be played on a 3D board.** Settings, Graphics, \"3D Board (next fight)\". It is off until you tick it, and the original board is unchanged.\n\n- **The cards lie on the ground.** A Summon that moves is lifted and set down, one that attacks lunges, one that dies burns where it lay. Blue flags are yours, red flags the enemy's.\n- **The mouse wheel tilts the board**, a click on the wheel puts it back.\n- Terrain, the dungeon rooms' floors and hazards lie flat on the ground. Everything around the board (Permanents, Energy, piles, hand, phases) is the same as before.\n- Workers, Buildings, Walls and Summons in Stasis are still upright tiles. A watched tournament stays on the 2D board.\n- **For the designer:** the start screen has \"3D board (debug)\", the test scene with the surroundings, the piles and the ten Elements."
   }
  ]
 }
