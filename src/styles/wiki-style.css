@@ -36,6 +36,13 @@
   }
   a:hover { color: var(--clr-primary); }
   a[aria-current="page"] { color: var(--clr-primary); border-left-color: var(--clr-primary); background: hsl(0 0 100 / 0.04); }
+
+  /* the whole list fits a laptop screen without scrolling */
+  @media (width >= 900px) and (height < 64rem) {
+    line-height: 1.35;
+    .wiki-group h2 { margin-block: 0.8rem 0.15rem; }
+    a { padding-block: 0.12rem; }
+  }
 }
 
 .wiki-article {

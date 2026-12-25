@@ -1,0 +1,56 @@
+---
+title: Terrains
+description: Cards that change the ground you fight on. What the Levels mean, which Terrains can lie together, and every Terrain in the game.
+section: The Battlefield
+order: 15
+---
+
+import TerrainLevels from "../../components/wiki/TerrainLevels.astro";
+import TerrainList from "../../components/wiki/TerrainList.astro";
+import Callout from "../../components/wiki/Callout.astro";
+
+A **Terrain** changes the ground itself. You cast it in your Tactic Phase like a Summon or an Item, it can be **Negated**, and it stays until something removes it. The card lies in your Extended Zone; its effect lies on the board.
+
+![The Vast Desert covering the whole board](/images/news/terrains.webp)
+
+Most Terrains say "Summons **in this Terrain**". That means every Summon on a field the Terrain covers. Some help only your own Summons, some only one element, and some hit everybody. Read closely before you play one your opponent likes better than you do.
+
+## Levels
+
+The **Level** says how much of the board a Terrain covers.
+
+<TerrainLevels />
+
+- A **zone** is one row of one player's half, five fields wide. The [fast lanes](/wiki/board/#the-fast-lanes) belong to both halves, so a Level 1 Terrain covers them too. If both players have one, a Summon in a fast lane stands in both.
+- Some Terrains let you **choose** the zones or the column as they enter. Others print them: The Sunless Trench is always your Guarded Zone and your Battle Zone 1.
+- A Terrain can be on the enemy's side. Gloamfen covers your **opponent's** half.
+
+## Which Terrains can lie together
+
+Terrains of **different** Levels stack. With a Vast Sea on the board, a Clear Lake can still lie on your half, and a Summon standing there is in both.
+
+**Same Level, same space: the old one is destroyed.** It doesn't matter who played it.
+
+- There is only ever **one Level 0** Terrain. A new one destroys the old, yours or your opponent's.
+- Each half holds **one Level 1** Terrain.
+- Two Terrains of Level 2 to 5 can lie side by side, or overlap, as long as they don't cover exactly the same fields.
+
+<Callout title="The best answer to a Terrain is a Terrain" tone="tip">Your opponent's Level 0 Terrain helps them more than you? Play your own Level 0. Theirs is destroyed, whatever it cost them.</Callout>
+
+![Two Level 4 Terrains, each cut into one column of the board](/images/news/column-terrains.webp)
+
+## Terrains that grow
+
+**Bolt Hill** starts on a single field. At the beginning of each of your Guardian Phases it grows: from its field to the zone around it, then to that half, then to the whole board. When it reaches a Level, it destroys a Terrain of that Level on the same space, as if you had just played it there. **Encroaching Wilds** makes another Terrain grow the same way.
+
+## Types of ground
+
+A Terrain's type matters when a card or a keyword asks for it:
+
+- **Sea**: Summons with [Diving](/wiki/keywords/diving/) are hard to reach here, and [Seabound](/wiki/keywords/seabound/) Summons can only move here.
+- **Sea, Lake, River and Bog** are **aquatic**. In any of them a [Water Breather](/wiki/keywords/water-breather/) has nothing to pay.
+- **Forest, Mountain, Desert, Sky, Volcano** and the others have no rule of their own. They matter when a card names them.
+
+## Every Terrain
+
+<TerrainList />

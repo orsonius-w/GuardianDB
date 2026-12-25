@@ -89,7 +89,7 @@
   "note": "",
   "rulings": [
    "Damage moved onto a protector keeps its source, so effects that care which card dealt the damage still see the original card.",
-   "Redirected damage is damage to the protector in every way: anything that prevents or doubles damage on it, such as Shocked, applies.",
+   "Redirected damage is damage to the protector in every way: anything that prevents or raises damage on it, such as Shocked, applies.",
    "Direct damage aimed at your Guardian, such as Ice Spikes, ignores the protector's Defense when it is redirected."
   ]
  },
@@ -219,13 +219,13 @@
  {
   "name": "Water Breather",
   "category": "other",
-  "short": "In your Guardian Phase, pay [2] or [1 Water], or sacrifice this Summon, unless it stands in a Sea Terrain.",
-  "body": "A Summon with **Water Breather** needs water. In each of your Guardian Phases you must pay [2] or [1 Water] for it, or it is sacrificed. If it stands in a Sea Terrain, there's nothing to pay.\n\n- Your Energy storage is usually empty in the Guardian Phase, so you may pay with idle Workers. Doing so taps them.\n- Declining, or being unable to pay, drowns the Summon. That is a sacrifice, so its Demise triggers.\n- A Constrained Summon loses Water Breather, and with it any protection the keyword gave.",
+  "short": "In your Guardian Phase, pay [2] or [1 Water], or sacrifice this Summon, unless it stands in an aquatic Terrain.",
+  "body": "A Summon with **Water Breather** needs water. In each of your Guardian Phases you must pay [2] or [1 Water] for it, or it is sacrificed. If it stands in an aquatic Terrain (a Sea, Lake, River or Bog), there's nothing to pay.\n\n- Your Energy storage is usually empty in the Guardian Phase, so you may pay with idle Workers. Doing so taps them.\n- Declining, or being unable to pay, drowns the Summon. That is a sacrifice, so its Demise triggers.\n- A Constrained Summon loses Water Breather, and with it any protection the keyword gave.",
   "confidence": "high",
   "note": "",
   "rulings": [
    "A Water Breather is immune to a Deep Pool's toll.",
-   "Under Lacurath's toll, a Water Breather standing in a Sea is exempt; a Constrained one has lost that exemption."
+   "Under Lacurath's toll, a Water Breather standing in an aquatic Terrain is exempt; a Constrained one has lost that exemption."
   ]
  },
  {
@@ -476,12 +476,12 @@
   "name": "Shocking",
   "category": "ailment",
   "short": "When this Summon deals combat damage to a Summon, that Summon becomes Shocked.",
-  "body": "When a Summon with **Shocking** deals combat damage to another Summon, that Summon becomes **Shocked**: the next damage it takes is doubled.\n\n- Damage to a Guardian doesn't shock anything.\n- A Shock from combat has no clock. It stays until damage spends it.\n- Shocking can be granted until end of turn by Spells, or by Equipment.\n- Cards that react to a Summon becoming Shocked hear Shocking too.\n\nOrder your attacks: shock a dangerous Summon with one attacker, then finish it with a bigger hit from another.",
+  "body": "When a Summon with **Shocking** deals combat damage to another Summon, that Summon becomes **Shocked**: the next damage it takes is 2 higher.\n\n- Damage to a Guardian doesn't shock anything.\n- A Shock from combat has no clock. It stays until damage spends it.\n- Shocking can be granted until end of turn by Spells, or by Equipment.\n- Cards that react to a Summon becoming Shocked hear Shocking too.\n\nOrder your attacks: shock a dangerous Summon with one attacker, then finish it with a bigger hit from another.",
   "confidence": "high",
   "note": "",
   "rulings": [
-   "The doubling comes before Defense and Resistance: a Shocked Summon with 1 Defense hit for 3 takes 5.",
-   "Shocked stacks with other doubling, such as Curse of Searing Wounds, for four times the damage."
+   "The 2 extra damage come before Defense and Resistance: a Shocked Summon with 1 Defense hit for 3 takes 4.",
+   "With an effect that doubles damage, such as Curse of Searing Wounds, the hit is doubled first and Shocked adds its 2 after."
   ]
  },
  {
@@ -778,7 +778,7 @@
   "confidence": "high",
   "note": "",
   "rulings": [
-   "Some cards fire a Glare outside its normal timing: Sightline Snare has an active Glare Cyclops deal its Glare damage at once, onto a Summon the Trap just Shocked, so it is doubled.",
+   "Some cards fire a Glare outside its normal timing: Sightline Snare has an active Glare Cyclops deal its Glare damage at once, onto a Summon the Trap just Shocked, so it deals 2 more.",
    "Glare can be granted: Elder of the Anvil gives it to your other Cyclops."
   ]
  },
@@ -969,13 +969,13 @@
  {
   "name": "Shocked",
   "category": "ailment",
-  "short": "Status ailment: the next damage this Summon takes is doubled, then the Shock is spent.",
-  "body": "A **Shocked** Summon takes double damage from the next source of damage that hits it, and then the Shock is used up. The damage is doubled **before** Defense and Resistance: 3 damage becomes 6, and a Summon with 1 Defense takes 5.\n\n- How long it lasts depends on the card. A Shock from combat has no clock and waits until damage spends it. \"Until the end of turn\" ends in the End Phase. \"Until its controller's next Active Phase\" survives into the next turn.\n- It stacks with other doubling effects, for x4.",
+  "short": "Status ailment: the next damage this Summon takes is 2 higher, then the Shock is spent.",
+  "body": "A **Shocked** Summon takes **2 extra damage** from the next source of damage that hits it, and then the Shock is used up. The 2 are added **before** Defense and Resistance: 3 damage becomes 5, and a Summon with 1 Defense takes 4.\n\n- How long it lasts depends on the card. A Shock from combat has no clock and waits until damage spends it. \"Until the end of turn\" ends in the End Phase. \"Until its controller's next Active Phase\" survives into the next turn.\n- If something else doubles the same hit, the damage is doubled first and the 2 are added after.",
   "confidence": "high",
   "note": "",
   "rulings": [
-   "When a card deals damage and then Shocks, as Storm-Rigger does, that same damage isn't doubled; the Shock waits for the next hit.",
-   "Sightline Snare is the combo case: it Shocks, then an active Glare Cyclops hits that Summon for doubled damage.",
+   "When a card deals damage and then Shocks, as Storm-Rigger does, that same damage isn't raised; the Shock waits for the next hit.",
+   "Sightline Snare is the combo case: it Shocks, then an active Glare Cyclops hits that Summon for 2 more.",
    "A Shocking Summon's combat damage to a Guardian doesn't Shock anything."
   ]
  },

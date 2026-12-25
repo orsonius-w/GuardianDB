@@ -1,0 +1,25 @@
+---
+// Every Terrain card, grouped by Level, straight from the card data.
+import { cards } from "../../lib/cards";
+const AREA = ["The whole board", "One player's half", "Two zones", "One zone", "One column", "A single field"];
+const all = cards.filter((c) => c.type === "Terrain" && !c.token && c.image);
+const groups = AREA.map((area, level) => ({ area, level, list: all.filter((c) => c.level === level).sort((a, b) => a.name.localeCompare(b.name)) })).filter((g) => g.list.length);
+---
+{groups.map((g) => (
+  <section>
+    <h3 id={`level-${g.level}`}>Level {g.level}: {g.area}</h3>
+    <div class="tl">
+      {g.list.map((c) => (
+        <a href={`/cards/${c.slug}/`} title={c.name}>
+          <img src={c.image!} alt={c.name} width={c.imageWidth} height={c.imageHeight} loading="lazy" decoding="async" />
+        </a>
+      ))}
+    </div>
+  </section>
+))}
+
+<style>
+  .tl { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.8rem; margin-block: 0.75rem 2rem; }
+  .tl img { display: block; width: 100%; height: auto; border-radius: 8px; transition: transform 0.15s; }
+  .tl a:hover img, .tl a:focus-visible img { transform: translateY(-3px); }
+</style>

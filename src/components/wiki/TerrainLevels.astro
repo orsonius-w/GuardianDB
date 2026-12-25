@@ -1,0 +1,37 @@
+---
+// Six small boards, one per Terrain Level, with the fields it covers lit.
+// Row 0 is the opponent's Guarded Zone, row 5 is yours; the outer fields of rows 2 and 3 are the fast lanes.
+type Lv = { n: number; name: string; ex: string; on: (x: number, y: number, lane: boolean) => boolean };
+const levels: Lv[] = [
+  { n: 0, name: "The whole board", ex: "Vast Sea", on: () => true },
+  { n: 1, name: "One half", ex: "Corrupted Bog", on: (_x, y, lane) => y > 2 || lane },
+  { n: 2, name: "Two zones", ex: "Ember Caldera", on: (_x, y) => y > 3 },
+  { n: 3, name: "One zone", ex: "Thornwood", on: (_x, y) => y === 5 },
+  { n: 4, name: "One column", ex: "Smuggler's Run", on: (x) => x === 1 },
+  { n: 5, name: "One field", ex: "Bolt Hill", on: (x, y) => x === 2 && y === 4 },
+];
+const cells = Array.from({ length: 30 }, (_, i) => ({ x: i % 5, y: Math.floor(i / 5) }))
+  .filter(({ x, y }) => !((x === 0 || x === 4) && y === 3))
+  .map(({ x, y }) => ({ x, y, lane: (x === 0 || x === 4) && y === 2 }));
+---
+<div class="levels">
+  {levels.map((l) => (
+    <figure>
+      <div class="mini" role="img" aria-label={`Level ${l.n}: ${l.name}`}>
+        {cells.map((c) => <span class:list={{ on: l.on(c.x, c.y, c.lane) }} style={`grid-column:${c.x + 1};grid-row:${c.y + 1}${c.lane ? " / span 2" : ""}`} />)}
+      </div>
+      <figcaption><strong>Level {l.n}</strong><span>{l.name}</span><small>{l.ex}</small></figcaption>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 1.25rem 1rem; margin-block: 1.5rem 2rem; }
+  figure { margin: 0; display: grid; gap: 0.6rem; justify-items: center; align-content: start; }
+  .mini { display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(6, 1fr); gap: 2px; width: 100%; max-width: 8rem; aspect-ratio: 5 / 6; }
+  .mini span { border-radius: 2px; background: hsl(0 0 100 / 0.07); border: 1px solid hsl(0 0 100 / 0.14); }
+  .mini span.on { background: color-mix(in hsl, var(--clr-accent) 70%, transparent); border-color: var(--clr-accent); }
+  figcaption { display: grid; text-align: center; line-height: 1.35; font-size: var(--fs-sm); }
+  figcaption strong { font-family: var(--ff-secondary); color: var(--clr-accent); font-size: var(--fs-base, 1rem); }
+  small { color: var(--clr-neutral-300); }
+</style>

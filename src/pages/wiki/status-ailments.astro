@@ -1,21 +1,42 @@
 ---
+import fs from "node:fs";
 import WikiLayout from "../../layout/wikilayout.astro";
 import { allKeywords, ailmentsOverview, md, badgeFor } from "../../lib/keywords";
+import { cards } from "../../lib/cards";
 const ailments = allKeywords().filter((k) => k.entry?.category === "ailment");
 
 // Field hazards, written from the rules codex (keywords-and-skills.md, "hazards on the board").
+// `card` is one card that leaves it; pictures live in public/images/wiki/hazards/<slug>.webp.
 const hazards = [
-  { name: "Fire Brand", el: ["fire"], text: "A non-Fire Summon that **enters** this field takes 1 direct damage. Standing on it does nothing more. Lasts 3 rounds." },
-  { name: "Slippery", el: ["ice"], text: "A Summon moving on a slippery field moves **2 fields for each 1 Movement**, until a taken field or the edge of the board stops it. Fliers, Divers and Unfettered Summons aren't affected. Permanent." },
-  { name: "Grasping Roots", el: ["nature"], text: "A Summon that moves onto this field **stops there** and can't move until its controller's next Active Phase. Fliers and Divers pass over. Each player has at most 2, and never in a Guarded Zone. Permanent." },
-  { name: "Caltrops", el: ["earth"], text: "A Summon that enters this field takes 1 physical damage for each Caltrops here, up to 3. If any of it gets past Defense, the Summon becomes **Bleeding**. Every field a move passes through counts. Never in a Guarded Zone. Permanent." },
-  { name: "Boulder", el: ["earth"], text: "The field is **blocked**: no Summon can enter it or pass through it. Fliers, Divers and Unfettered Summons pass over, but nothing can land on it. Never in a Guarded Zone. Permanent." },
-  { name: "Deep Pool", el: ["water"], text: "At the end of its controller's turn, a Summon standing in a Deep Pool must pay [2] or [1 Water], or it is **sacrificed**. Divers, Water Breathers, Fliers and Unfettered Summons are safe." },
-  { name: "Gloom", el: ["darkness"], text: "Summons standing on this field get **-1A/-1D/-1M/-1R** for each layer of Gloom, up to 3 layers. The penalty ends when the Summon leaves. Permanent." },
-  { name: "Poison Spores", el: ["darkness", "nature"], text: "A Summon that moves onto this field becomes **Poisoned**. Every field a move passes through counts." },
-  { name: "Penance Mark", el: ["light"], text: "An **enemy** Summon that enters this field becomes **Punished**. Fliers are caught too." },
-  { name: "Tornado", el: ["wind"], text: "Moves 2 fields in random directions at every End Phase. Every Summon on a field it reaches, or that enters its field, **returns to its owner's hand**. Lasts 6 turns." },
+  { name: "Fire Brand", el: ["fire"], card: "smoldering-strider", text: "A non-Fire Summon that **enters** this field takes 1 direct damage. Standing on it does nothing more. Lasts 3 rounds." },
+  { name: "Slippery", el: ["ice"], card: "cryolotl", text: "A Summon moving on a slippery field moves **2 fields for each 1 Movement**, until a taken field or the edge of the board stops it. Fliers, Divers and Unfettered Summons aren't affected. Permanent." },
+  { name: "Grasping Roots", el: ["nature"], card: "root-weaver-naga", text: "A Summon that moves onto this field **stops there** and can't move until its controller's next Active Phase. Fliers and Divers pass over. Each player has at most 2, and never in a Guarded Zone. Permanent." },
+  { name: "Caltrops", el: ["earth"], card: "orc-spike-sower", text: "A Summon that enters this field takes 1 physical damage for each Caltrops here, up to 3. If any of it gets past Defense, the Summon becomes **Bleeding**. Each time they bite, **one Caltrops is used up**. Every field a move passes through counts. Fliers, Divers and Unfettered Summons are safe. Never in a Guarded Zone." },
+  { name: "Boulder", el: ["earth"], card: "rockhurler-centaur", text: "The field is **blocked**: no Summon can enter it or pass through it. Fliers, Divers and Unfettered Summons pass over, but nothing can land on it. Never in a Guarded Zone. Permanent." },
+  { name: "Deep Pool", el: ["water"], card: "tidepull-squid", text: "At the end of its controller's turn, a Summon standing in a Deep Pool must pay [2] or [1 Water], or it is **sacrificed**. Divers, Water Breathers, Fliers and Unfettered Summons are safe." },
+  { name: "Gloom", el: ["darkness"], card: "creeping-gloom", text: "Summons standing on this field get **-1A/-1D/-1M/-1R** for each layer of Gloom, up to 3 layers. The penalty ends when the Summon leaves. Fliers, Divers and Unfettered Summons are safe. Permanent." },
+  { name: "Poison Spores", el: ["darkness", "nature"], card: "sporecrawler-spider", text: "A Summon that moves onto this field becomes **Poisoned**. Every field a move passes through counts. Fliers, Divers and Unfettered Summons are safe." },
+  { name: "Penance Mark", el: ["light"], card: "field-of-reckoning", text: "An **enemy** Summon that enters this field becomes **Punished**. Fliers are caught too." },
+  { name: "Shocking Ground", el: ["lightning"], card: "live-ground", text: "A Summon that enters this field becomes **Shocked** until its controller's next Active Phase. Fliers, Divers and Unfettered Summons are safe. Lasts 3 rounds." },
+  { name: "Tornado", el: ["wind"], card: "forbidden-tornado", text: "Moves 2 fields in random directions at every End Phase. Every Summon on a field it reaches, or that enters its field, **returns to its owner's hand**. Lasts 6 turns." },
+  { name: "Void Rift", el: ["wind"], card: "spectral-cat", text: "The field a Summon was sent into the Void from. **Nothing can enter it** or pass through it until the end of the turn. Fliers pass over." },
+  { name: "Stall", el: ["neutral"], card: "the-grand-bazaar", text: "The one you want to step on. When a Summon enters a Stall, or stands on a field that becomes one, its controller generates **one Energy** of an element of their choice, and the Stall is gone. Lasts until the end of the turn." },
 ];
+
+// Ailments that have no keyword page of their own. Codex: keywords-and-skills.md, "Status Ailments".
+const others = [
+  { name: "Punished", text: "Whenever it attacks, its **own** Guardian takes 1 damage for each Punishment counter on it. Comes from [Punishing](/wiki/keywords/punishing/) and the Penance Mark." },
+  { name: "Agonized", text: "It can't attack or counterattack the Summon that agonized it. Everyone else is fair game. Comes from [Anguish](/wiki/keywords/anguish/)." },
+  { name: "Immobile", text: "It can't move until its controller's next Active Phase. A push or a pull still moves it." },
+  { name: "Demoralized", text: "It gets **-1A/-1D/-1M/-1R** for each Darkness Summon the player who demoralized it controls. The number goes up and down with that player's board." },
+  { name: "Pinned Down", text: "It loses Flying and Diving, and can't gain them back until it is cleansed." },
+  { name: "Constrained", text: "It loses all its abilities." },
+];
+const pic = (dir: string, name: string) => {
+  const src = `/images/wiki/${dir}/${name.toLowerCase().replace(/\s+/g, "-")}.webp`;
+  return fs.existsSync(`public${src}`) ? src : null;
+};
+const nameOf = (slug: string) => cards.find((c) => c.slug === slug)?.name;
 const iconize = (s: string) => md(s).replace(/\[(\d)\]/g, '<img src="/images/icons/$1.png" alt="$1" class="icon" />').replace(/\[1 Water\]/g, '<img src="/images/icons/water.png" alt="Water" class="icon" />');
 ---
 
@@ -25,9 +46,21 @@ const iconize = (s: string) => md(s).replace(/\[(\d)\]/g, '<img src="/images/ico
   {ailments.map((k) => (
     <section>
       <h3 id={k.slug} class="ail-h">{badgeFor(k.slug) && <img src={badgeFor(k.slug)} alt="" width="36" height="36" />}<a href={`/wiki/keywords/${k.slug}/`}>{k.name}</a></h3>
+      {pic("ailments", k.name) && <img class="ail-pic" src={pic("ailments", k.name)} alt={`A ${k.name} Summon on the board`} width="520" height="312" loading="lazy" decoding="async" />}
       <Fragment set:html={md(k.entry!.body)} />
     </section>
   ))}
+
+  <h3 id="more-ailments">More ailments</h3>
+  <div class="hazards">
+    {others.map((o) => (
+      <section class="hazard" id={o.name.toLowerCase().replace(/\s+/g, "-")}>
+        {pic("ailments", o.name) && <img class="shot" src={pic("ailments", o.name)} alt={`A ${o.name} Summon on the board`} width="520" height="312" loading="lazy" decoding="async" />}
+        <h4>{o.name}</h4>
+        <Fragment set:html={md(o.text)} />
+      </section>
+    ))}
+  </div>
 
   <h2 id="hazards">Hazards</h2>
   <p>A <strong>hazard</strong> is a marker on a field of the board, left there by a card. It isn't a card itself: it can't be targeted, and both players can see it, how long it lasts and which card left it.</p>
@@ -40,11 +73,13 @@ const iconize = (s: string) => md(s).replace(/\[(\d)\]/g, '<img src="/images/ico
   <div class="hazards">
     {hazards.map((h) => (
       <section class="hazard" id={h.name.toLowerCase().replace(/\s+/g, "-")}>
+        {pic("hazards", h.name) && <img class="shot" src={pic("hazards", h.name)} alt={`${h.name} on a field of the board`} width="520" height="312" loading="lazy" decoding="async" />}
         <h3>
           <span class="els">{h.el.map((e) => <img src={`/images/elements/${e}.webp`} alt={e} width="26" height="26" />)}</span>
           {h.name}
         </h3>
         <Fragment set:html={iconize(h.text)} />
+        {nameOf(h.card) && <p class="from">From <a href={`/cards/${h.card}/`}>{nameOf(h.card)}</a></p>}
       </section>
     ))}
   </div>
@@ -54,9 +89,14 @@ const iconize = (s: string) => md(s).replace(/\[(\d)\]/g, '<img src="/images/ico
   .ail-h { display: flex; align-items: center; gap: 0.6rem; }
   .ail-h img { width: 2.2rem; height: 2.2rem; }
   .hazards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; margin-block: 1.5rem; }
-  .hazard { padding: 1rem 1.2rem; border: 1px solid hsl(0 0 100 / 0.12); border-radius: var(--radius-md); background: hsl(0 0 100 / 0.02); }
-  .hazard h3 { display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-lg); margin-block: 0 0.5rem; }
+  .hazard { padding: 1rem 1.2rem; overflow: hidden; border: 1px solid hsl(0 0 100 / 0.12); border-radius: var(--radius-md); background: hsl(0 0 100 / 0.02); }
+  .hazard h3, .hazard h4 { display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-lg); margin-block: 0 0.5rem; }
   .els { display: flex; gap: 0.2rem; }
   .els img { width: 1.6rem; height: 1.6rem; }
   .hazard :global(p) { margin: 0; line-height: 1.55; color: var(--clr-neutral-100); font-size: var(--fs-sm); }
+  .shot { display: block; width: calc(100% + 2.4rem); max-width: none; height: auto; margin: -1rem -1.2rem 0.9rem; }
+  .hazard .from { margin-block-start: 0.6rem; color: var(--clr-neutral-300); }
+  .ail-pic { float: right; width: min(17rem, 45%); height: auto; margin: 0.3rem 0 1rem 1.5rem; border-radius: var(--radius-md); }
+  section:has(> .ail-pic)::after { content: ""; display: block; clear: both; }
+  @media (max-width: 40rem) { .ail-pic { float: none; width: 100%; margin: 0 0 1rem; } }
 </style>
